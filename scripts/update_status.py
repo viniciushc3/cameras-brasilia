@@ -18,6 +18,10 @@ from datetime import datetime, timedelta, timezone
 BASE = "https://aviationweather.gov/api/data/"
 METAR_URL = BASE + "metar?ids=SBBR&format=raw&hours=12"
 TAF_URL = BASE + "taf?ids=SBBR&format=raw"
+ALERTAS_URL = "https://apiprevmet3.inmet.gov.br/avisos/rss"
+AREAS = ("Distrito Federal", "Leste Goiano")  # mesorregiões do trajeto (DF e Valparaíso)
+EVENTOS = ("Tempestade", "Chuva", "Vendaval", "Granizo", "Vento", "Acumulado")
+HIST = "history.json"
 OUT = "status.json"
 ROUTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "route.json")
 PAGE = "https://viniciushc3.github.io/cameras-brasilia/"
@@ -25,6 +29,8 @@ BRT = timezone(timedelta(hours=-3))
 
 # Janelas do resumo (horário de Brasília): (nome, início, fim)
 RESUMOS = [("manha", "06:30", "07:30"), ("tarde", "17:00", "18:00")]
+IDA = ("06:00", "08:30")    # janela da ida (para histórico e previsão)
+VOLTA = ("17:00", "19:30")  # janela da volta
 SILENCIO = ("22:00", "05:30")  # sem avisos de mudança nesse intervalo
 
 WX = re.compile(r"^(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)*(DZ|RA|SN|SG|PL|GR|GS|UP|BR|FG|HZ|FU|DU)*$")
@@ -147,7 +153,7 @@ def parse_taf(text):
     text = text.split(" RMK")[0]
     m = re.search(r"\b(\d{2})(\d{2})/(\d{2})(\d{2})\b", text)
     if not m:
-        return []
+        return [], None
     v_ini, v_fim = ddhh(int(m.group(1)), int(m.group(2))), ddhh(int(m.group(3)), int(m.group(4)))
     parts = re.split(r"(?<!PROB\d\d)\s(?=(?:PROB\d{2}\s+TEMPO|PROB\d{2}|TEMPO|BECMG|FM\d{6})\b)", text[m.end():])
     janelas = []
@@ -191,7 +197,38 @@ def parse_taf(text):
         if w["chuva"]:
             janelas.append({"ini": ini, "fim": fim, "tipo": tipo,
                             "trovoada": w["trovoada"], "forte": w["intensidade"] == "forte"})
-    return janelas
+    return janelas, v_fim
+
+
+def descreve(j, ini, fim):
+    o_que = "Trovoada" if j["trovoada"] else "Chuva forte" if j["forte"] else "Chuva"
+    if j["tipo"].startswith("chance"):
+        return f"{o_que} possível entre {hora(ini)} e {hora(fim)} ({j['tipo']})."
+    if j["tipo"] == "temporária":
+        return f"{o_que} em pancadas entre {hora(ini)} e {hora(fim)}."
+    return f"{o_que} prevista entre {hora(ini)} e {hora(fim)}."
+
+
+def janela_viagem(janelas, v_fim):
+    """Previsão para a próxima viagem: volta de hoje ou ida de amanhã."""
+    local = now_utc().astimezone(BRT)
+    def em(dia, hhmm):
+        h, m = map(int, hhmm.split(":"))
+        return dia.replace(hour=h, minute=m, second=0, microsecond=0)
+    if local < em(local, VOLTA[1]):
+        nome, ini, fim = "Volta", em(local, VOLTA[0]), em(local, VOLTA[1])
+    else:
+        amanha = local + timedelta(days=1)
+        nome, ini, fim = "Ida amanhã", em(amanha, IDA[0]), em(amanha, IDA[1])
+    rotulo = f"{nome} ({ini.strftime('%Hh%M').replace('h00', 'h')}–{fim.strftime('%Hh%M').replace('h00', 'h')})"
+    if v_fim is None or v_fim < ini:
+        return {"nome": rotulo, "texto": "Previsão do aeroporto ainda não cobre esse horário.", "chuva": None}
+    hit = [j for j in janelas if j["ini"] < fim and j["fim"] > ini]
+    if not hit:
+        return {"nome": rotulo, "texto": "Sem chuva prevista.", "chuva": False}
+    j = sorted(hit, key=lambda j: j["ini"])[0]
+    return {"nome": rotulo, "texto": descreve(j, max(j["ini"], ini), min(j["fim"], fim)) + " Leve a capa de chuva.",
+            "chuva": True}
 
 
 def previsao(janelas, horas=12):
@@ -202,15 +239,38 @@ def previsao(janelas, horas=12):
     if not prox:
         return {"texto": f"Sem chuva prevista nas próximas {horas} horas.", "chuva": False}
     j = prox[0]
-    ini = max(j["ini"], agora)
-    o_que = "Trovoada" if j["trovoada"] else "Chuva forte" if j["forte"] else "Chuva"
-    if j["tipo"].startswith("chance"):
-        txt = f"{o_que} possível entre {hora(ini)} e {hora(j['fim'])} ({j['tipo']})."
-    elif j["tipo"] == "temporária":
-        txt = f"{o_que} em pancadas entre {hora(ini)} e {hora(j['fim'])}."
-    else:
-        txt = f"{o_que} prevista entre {hora(ini)} e {hora(j['fim'])}."
-    return {"texto": txt, "chuva": True}
+    return {"texto": descreve(j, max(j["ini"], agora), j["fim"]), "chuva": True}
+
+
+# ---------- alertas oficiais (INMET) ----------
+def parse_alertas(xml_text):
+    import xml.etree.ElementTree as ET
+    agora = now_utc()
+    out = []
+    root = ET.fromstring(xml_text.encode("utf-8") if isinstance(xml_text, str) else xml_text)
+    for it in root.iter("item"):
+        desc = it.findtext("description") or ""
+        campo = lambda nome: (re.search(rf"<th[^>]*>{nome}</th><td>(.*?)</td>", desc, re.S) or [None, ""])[1].strip()
+        area = campo("Área")
+        evento = campo("Evento")
+        if not any(a in area for a in AREAS) or not any(e in evento for e in EVENTOS):
+            continue
+        try:
+            ini = datetime.strptime(campo("Início")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+            fim = datetime.strptime(campo("Fim")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+        except ValueError:
+            continue
+        if fim < agora or ini > agora + timedelta(hours=24):
+            continue
+        link = it.findtext("link") or ""
+        out.append({"id": link.rstrip("/").split("/")[-1], "evento": evento, "grau": campo("Severidade"),
+                    "ini": ini.isoformat(), "fim": fim.isoformat(),
+                    "quando": ("até " + fim.strftime("%Hh%M") if ini <= agora else
+                               f"{ini.strftime('%d/%m %Hh%M')} a {fim.strftime('%Hh%M')}").replace("h00", "h"),
+                    "descricao": re.sub(r"^INMET publica aviso iniciando em: [^.]*\.\s*", "", campo("Descrição"))})
+    nivel = {"Grande Perigo": 3, "Perigo": 2, "Perigo Potencial": 1}
+    out.sort(key=lambda a: (-nivel.get(a["grau"], 0), a["ini"]))
+    return out
 
 
 # ---------- montagem ----------
@@ -255,10 +315,13 @@ def build(metar_lines, taf_text):
     st["linha"] = [{"h": hora(k), "e": estado_obs(o)} for k, o in sorted(por_hora.items())][-12:]
 
     try:
-        st["previsao"] = previsao(parse_taf(taf_text)) if taf_text else None
+        janelas, v_fim = parse_taf(taf_text) if taf_text else ([], None)
+        st["previsao"] = previsao(janelas) if taf_text else None
+        st["janela"] = janela_viagem(janelas, v_fim) if taf_text else None
     except Exception as e:  # previsão é extra: não derruba o resto
         print("Falha ao ler TAF:", e)
-        st["previsao"] = None
+        st["previsao"] = st["janela"] = None
+    st["dados_atrasados"] = now_utc() - t > timedelta(hours=2)
     try:
         import radar
         st["rota"] = radar.checar(json.load(open(ROUTE)))
@@ -289,7 +352,7 @@ def ntfy(title, message, tags, priority=3):
 TAGS = {"chuva": ["cloud_with_rain"], "molhada": ["droplet"], "seco": ["sunny"]}
 
 
-def mensagem(st):
+def mensagem(st, resumo=False):
     linhas = [st["detalhe"]]
     extra = []
     if st.get("temp") is not None:
@@ -300,8 +363,14 @@ def mensagem(st):
         linhas.append(" · ".join(extra))
     if st.get("rota"):
         linhas.append("Trajeto: " + st["rota"]["texto"])
+        if st["rota"].get("tendencia"):
+            linhas.append(st["rota"]["tendencia"])
     if st.get("previsao"):
         linhas.append(st["previsao"]["texto"])
+    if resumo and st.get("janela"):
+        linhas.append(f"{st['janela']['nome']}: {st['janela']['texto']}")
+    for a in st.get("alertas") or []:
+        linhas.append(f"⚠ INMET: {a['evento']} ({a['grau']}), {a['quando']}.")
     return "\n".join(linhas)
 
 
@@ -324,26 +393,85 @@ def avisos(old, st):
     rota_antes = ((old or {}).get("rota") or {}).get("estado")
     rota = (st.get("rota") or {}).get("estado")
     if rota == "chuva" and rota_antes and rota_antes != "chuva" and not in_window(local, *SILENCIO):
-        ntfy("Chuva no seu trajeto", st["rota"]["texto"], ["motorway", "cloud_with_rain"], 4)
+        txt = st["rota"]["texto"] + ("\n" + st["rota"]["tendencia"] if st["rota"].get("tendencia") else "")
+        ntfy("Chuva no seu trajeto", txt, ["motorway", "cloud_with_rain"], 4)
+    elif (rota == "perto" and rota_antes == "seco" and "deve chegar" in (st["rota"].get("tendencia") or "")
+          and not in_window(local, *SILENCIO)):
+        ntfy("Chuva chegando ao trajeto", st["rota"]["tendencia"], ["motorway", "hourglass"], 3)
+
+    # 1c) alertas oficiais novos
+    avisados = list((old or {}).get("alertas_avisados") or [])
+    for a in st.get("alertas") or []:
+        if a["id"] not in avisados:
+            prio = {"Grande Perigo": 5, "Perigo": 4}.get(a["grau"], 3)
+            ntfy(f"INMET: {a['evento']} ({a['grau']})", f"{a['quando']}. {a['descricao']}", ["warning"], prio)
+            avisados.append(a["id"])
+    st["alertas_avisados"] = avisados[-40:]
+
+    # 1d) dados do aeroporto atrasados
+    if st.get("dados_atrasados") and not (old or {}).get("dados_atrasados"):
+        ntfy("Aviso de chuva desatualizado", "O aeroporto não publica observação há mais de 2 horas. "
+             "Confira as câmeras e o radar.", ["warning"], 3)
 
     # 2) resumo nos horários de saída
     for nome, ini, fim in RESUMOS:
         if in_window(local, ini, fim) and enviados.get(nome) != hoje:
-            ok = ntfy(st["titulo"], mensagem(st), TAGS.get(st["estado"], []), 3)
+            ok = ntfy(st["titulo"], mensagem(st, resumo=True), TAGS.get(st["estado"], []), 3)
             if ok or not os.environ.get("NTFY_TOPIC"):
                 enviados[nome] = hoje
     st["resumos"] = enviados
+
+
+def carregar(path):
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def salvar(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def falhou(motivo):
+    """Conta falhas seguidas; depois de ~1 h sem conseguir dados, avisa uma vez."""
+    print(motivo)
+    old = carregar(OUT) or {}
+    old["falhas"] = old.get("falhas", 0) + 1
+    if old["falhas"] == 4:
+        ntfy("Aviso de chuva parou de atualizar", "Não consigo ler os dados do aeroporto há cerca de 1 hora. "
+             "Confira as câmeras e o radar.", ["warning"], 3)
+    salvar(OUT, old)
+    return 0
+
+
+def historico(st):
+    """Guarda, por dia, o pior estado visto na ida e na volta (últimos 62 dias)."""
+    local = now_utc().astimezone(BRT)
+    qual = "ida" if in_window(local, *IDA) else "volta" if in_window(local, *VOLTA) else None
+    if not qual:
+        return
+    rota = (st.get("rota") or {}).get("estado")
+    e = "chuva" if st["estado"] == "chuva" or rota == "chuva" else "molhada" if st["estado"] == "molhada" else "seco"
+    ordem = {"seco": 0, "molhada": 1, "chuva": 2}
+    h = carregar(HIST) or {}
+    dia = h.setdefault(local.strftime("%Y-%m-%d"), {})
+    if ordem.get(dia.get(qual), -1) < ordem[e]:
+        dia[qual] = e
+        for k in sorted(h)[:-62]:
+            del h[k]
+        salvar(HIST, h)
 
 
 def main():
     try:
         metar = [l.strip() for l in get(METAR_URL).splitlines() if l.strip().startswith(("METAR", "SPECI"))]
     except Exception as e:
-        print("Falha ao buscar METAR:", e)
-        return 0  # mantém o status anterior; a página mostra "Desatualizado"
+        return falhou(f"Falha ao buscar METAR: {e}")
     if not metar:
-        print("Nenhum METAR recebido.")
-        return 0
+        return falhou("Nenhum METAR recebido.")
     try:
         taf = get(TAF_URL)
     except Exception as e:
@@ -351,16 +479,17 @@ def main():
         taf = ""
     st = build(metar, taf)
     try:
-        old = json.load(open(OUT, encoding="utf-8"))
-    except Exception:
-        old = None
+        st["alertas"] = parse_alertas(get(ALERTAS_URL))
+    except Exception as e:
+        print("Falha ao ler alertas do INMET:", e)
+        st["alertas"] = None
+    old = carregar(OUT)
     avisos(old, st)
+    historico(st)
     if old == st:
         print("Sem mudança.")
         return 0
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    salvar(OUT, st)
     print("Atualizado:", st["titulo"], st["atualizado"])
     return 0
 

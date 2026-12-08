@@ -8,7 +8,11 @@ Página simples para ver se está chovendo em Brasília e se a pista deve estar 
 
 - **Estado agora:** Sem chuva, Chuva por perto, Pista provavelmente molhada ou Chovendo agora.
 - **Temperatura e visibilidade**, com alerta de neblina ou visibilidade abaixo de 5 km.
-- **Próximas horas:** previsão oficial do aeroporto (TAF) para as próximas 12 horas.
+- **Próximas horas:** previsão oficial do aeroporto (TAF) para as próximas 12 horas, e a previsão da próxima viagem (volta 17h–19h30 ou ida 6h–8h30), com aviso de levar a capa.
+- **Alertas oficiais do INMET** (tempestade, chuvas intensas, vendaval, granizo) para o Distrito Federal e o Leste Goiano.
+- **Direção da chuva:** comparando o radar de agora com o de 30 min atrás, estima de onde a chuva vem, a velocidade e em quanto tempo chega ou sai do trajeto.
+- **Ações rápidas:** abrir o trajeto no Waze ou Google Maps (ida de manhã, volta à tarde; dá para trocar) e compartilhar o estado no WhatsApp.
+- **Histórico do mês:** calendário com o estado da pista na ida e na volta de cada dia (`history.json`).
 - **Últimas 12 horas:** uma barra por hora mostrando quando choveu.
 - **Seu trajeto:** radar de chuva (RainViewer) com o caminho Valparaíso → BR-040 → DF-001 → EPIA → sede da POUPEX desenhado por cima, animação das últimas 2 horas e aviso de chuva no trajeto ou a até 12 km dele.
 - Atalhos para as três câmeras da Torre de TV e para uma webcam sem anúncios do Eixo Monumental.
@@ -33,6 +37,9 @@ Tudo vem do Aeroporto de Brasília (SBBR), pelo aviationweather.gov, a cerca de 
 Você recebe:
 - **Começou a chover** / **Pista provavelmente molhada** / **Pista secando** quando o estado muda (silêncio das 22h às 5h30).
 - **Chuva no seu trajeto** quando o radar mostra chuva em cima do caminho.
+- **Chuva chegando ao trajeto**, com o tempo estimado.
+- **Alertas novos do INMET.**
+- **Aviso de chuva parou de atualizar** (se os dados do aeroporto ficarem 1 hora sem chegar ou com mais de 2 horas de atraso).
 - **Resumo** entre 6h30 e 7h30 e entre 17h e 18h.
 
 Para mudar os horários, edite `RESUMOS` e `SILENCIO` no começo de `scripts/update_status.py`.

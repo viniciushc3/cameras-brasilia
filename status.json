@@ -67,6 +67,27 @@
   "rota": {
     "estado": "perto",
     "texto": "Chuva a cerca de 2 km do trajeto.",
-    "trechos": []
-  }
+    "trechos": [],
+    "tendencia": "Chuva vindo do sudoeste, a uns 20 km/h; não deve passar pelo trajeto na próxima hora e meia."
+  },
+  "janela": {
+    "nome": "Volta (17h–19h30)",
+    "texto": "Trovoada possível entre 17h e 18h (chance de 30%). Leve a capa de chuva.",
+    "chuva": true
+  },
+  "alertas": [
+    {
+      "id": "seed",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-08T00:00:00-03:00",
+      "fim": "2026-12-08T23:59:00-03:00",
+      "quando": "até 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo."
+    }
+  ],
+  "alertas_avisados": [
+    "seed"
+  ],
+  "dados_atrasados": false
 }

@@ -2,9 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Câmeras de Brasília</title>
-<meta name="description" content="Página simples para saber se está chovendo em Brasília e se a pista deve estar molhada, com atalhos para as câmeras ao vivo da Torre de TV: Esplanada, Mané Garrincha e Parque da Cidade. Um cartão grande no topo mostra o estado atual (seco, chovendo ou pista molhada) a partir da observação meteorológica do aeroporto. Lembra um painel de condições da estrada ou um widget de clima.">
+<meta name="description" content="Está chovendo no trajeto Valparaíso → BR-040 → EPIA → Setor Militar Urbano? Estado da pista, radar com o trajeto, previsão da volta, alertas do INMET e câmeras da Torre de TV, feito para o celular.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1f6fd1">
 <link rel="icon" href="icons/icon-192.png">
@@ -15,17 +15,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: prático, uma olhada e pronto
-   IDEA: placa de condições da via — a resposta primeiro, as câmeras depois
-   PICTURE: o cartão de estado, cor cheia conforme a condição
-   COLOUR and TYPE: concreto #f4f2ee, seco #1f8a5b, molhado #c27c00, chuva #1f6fd1; Red Hat
-   LAYOUT: título, cartão de estado, três links grandes */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0c1424);--card:light-dark(#fff,#15203a);--ink:light-dark(#121826,#eef2f8);--mut:light-dark(#5a6372,#9aa6ba);--sky:light-dark(#1f6fd1,#5aa2ff);--line:light-dark(#e2ded6,#24314f)}
+/* VOICE: prático, uma olhada no celular antes de sair
+   IDEA: placa de condições da via — resposta primeiro, depois o caminho, depois o resto
+   PICTURE: cartão de estado em cor cheia + mapa do radar com o trajeto
+   COLOUR and TYPE: concreto #f4f2ee, seco #1f8a5b, molhado #c27c00, chuva #1f6fd1, trajeto #f2b705; Red Hat
+   LAYOUT: coluna única, alvos de toque grandes, ações rápidas logo abaixo do estado */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0c1424);--card:light-dark(#fff,#15203a);--ink:light-dark(#121826,#eef2f8);--mut:light-dark(#5a6372,#9aa6ba);--sky:light-dark(#1f6fd1,#5aa2ff);--line:light-dark(#e2ded6,#24314f);--dry:light-dark(#cfe7da,#1e4a36)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
-.wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 40px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.box{margin-top:12px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.box h3{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:8px}
+[hidden]{display:none!important}
+button,.btn{font:500 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:48px;padding:0 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,23 +39,36 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.
 <div class="wrap">
 
 <style>
-h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.top h1{font-size:clamp(22px,6vw,30px);font-weight:700}
+.top button{min-height:40px;padding:0 12px;font-size:14px}
 </style>
-<h1>Câmeras de Brasília</h1>
+<header class="top">
+  <h1>Chuva no trajeto</h1>
+  <button id="refresh" type="button" aria-label="Atualizar">↻ Atualizar</button>
+</header>
 
 <style>
-.st{border-radius:20px;padding:22px 22px 18px;color:#fff;background:#6b7385;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:background .3s}
+.alert{display:block;margin-bottom:10px;padding:12px 14px;border-radius:14px;background:#fff1c2;color:#5b3d00;border-left:6px solid #e0a800;text-decoration:none}
+.alert.g2{background:#ffe0c7;color:#6b2a00;border-color:#e86a00}.alert.g3{background:#ffd3d3;color:#6b0000;border-color:#d10000}
+.alert b{display:block;font:700 15px "Red Hat Display",sans-serif}
+.alert span{font-size:14px}
+</style>
+<div id="alertas"></div>
+
+<style>
+.st{border-radius:20px;padding:18px;color:#fff;background:#6b7385;display:flex;flex-direction:column;gap:12px;transition:background .3s}
 .st.seco{background:#1f8a5b}.st.molhada{background:#c27c00}.st.chuva{background:#1f6fd1}
-.st .row{display:flex;align-items:center;gap:16px}
-.st svg{flex:none;width:56px;height:56px}
-.st h2{font-size:clamp(28px,7vw,38px);font-weight:700}
-.st p{margin:4px 0 0;opacity:.92}
-.st small{display:block;font-size:13px;opacity:.85}
-.st.old small{opacity:1;font-weight:500}
-.facts{display:flex;flex-wrap:wrap;gap:8px}
-.facts span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:500;white-space:nowrap}
+.st .row{display:flex;align-items:center;gap:14px}
+.st svg{flex:none;width:52px;height:52px}
+.st h2{font-size:clamp(26px,7.5vw,36px);font-weight:700}
+.st p{margin:4px 0 0;opacity:.94}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:500;white-space:nowrap}
 .facts span.al{background:#fff;color:#8a4b00}
 .facts:empty{display:none}
+.st small{font-size:13px;opacity:.88}
+.st.old small{opacity:1;font-weight:700}
 </style>
 <section class="st" id="st" aria-live="polite">
   <div class="row">
@@ -61,70 +80,138 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
 </section>
 
 <style>
-.box{margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.box h3{margin:0 0 6px;font:700 13px "Red Hat Display",sans-serif;color:var(--mut)}
-.prev{font-size:17px;font-weight:500}
-.prev.rain{color:light-dark(#0e4fa3,#8cc0ff)}
-.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:46px;margin-top:4px}
-.tl i{display:block;border-radius:5px;height:12px;background:light-dark(#cfe7da,#1e4a36)}
-.tl i.perto{height:26px;background:#e3a43a}
-.tl i.chuva{height:44px;background:var(--sky)}
-.tlh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:5px;font-size:12px;color:var(--mut);text-align:center}
-.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px;color:var(--mut)}
-.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.box[hidden]{display:none}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts .btn,.acts button{flex-direction:column;gap:2px;min-height:62px;padding:6px 4px;font-size:14px;text-align:center;line-height:1.15}
+.acts i{font-style:normal;font-size:20px}
+.dest{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mut)}
+.dest button{min-height:32px;padding:0 10px;font-size:13px;border-radius:10px}
 </style>
+<nav class="acts" aria-label="Ações rápidas">
+  <a class="btn" id="waze" target="_blank" rel="noopener"><i>🚗</i>Waze</a>
+  <a class="btn" id="gmaps" target="_blank" rel="noopener"><i>🗺️</i>Google Maps</a>
+  <button id="share" type="button"><i>📤</i>Compartilhar</button>
+</nav>
+<div class="dest"><span id="destTxt"></span><button id="swap" type="button">⇄ Trocar sentido</button></div>
+
 <style>
-.rota{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
-.rota i{flex:none;width:12px;height:12px;border-radius:50%;background:#1f8a5b}
+.rota{display:flex;align-items:flex-start;gap:10px;font-size:17px;font-weight:500}
+.rota i{flex:none;width:12px;height:12px;border-radius:50%;background:#1f8a5b;margin-top:7px}
 .rota.perto i{background:#e3a43a}.rota.chuva i{background:var(--sky)}
-#map{height:min(70vh,380px);border-radius:12px;margin-top:12px;background:light-dark(#e8e6e1,#1b2742);z-index:0}
+.tend{margin:6px 0 0 22px;color:var(--mut);font-size:15px}
+#map{height:min(62vh,420px);border-radius:14px;margin-top:12px;background:light-dark(#e8e6e1,#1b2742);z-index:0}
 .mapbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mut)}
-.mapbar button{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Red Hat Text",sans-serif;cursor:pointer}
-.mapbar button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.mapbar span{margin-left:auto;white-space:nowrap}
+.mapbar span{margin-left:auto;text-align:right}
+.leaflet-container{font:12px "Red Hat Text",sans-serif}
 </style>
 <section class="box">
   <h3>Seu trajeto · Valparaíso → BR-040 → EPIA → POUPEX</h3>
   <div class="rota" id="rota"><i></i><span id="rotaTxt">Verificando o radar…</span></div>
+  <p class="tend" id="tend" hidden></p>
   <div id="map" role="img" aria-label="Mapa do radar de chuva com o trajeto"></div>
   <div class="mapbar"><button id="play" type="button">▶ Animar 2 h</button><span id="rtime"></span></div>
 </section>
 
+<style>
+.prev{font-size:17px;font-weight:500}
+.prev.rain{color:light-dark(#0e4fa3,#8cc0ff)}
+.jan{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.jan b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.jan span{font-size:16px}
+.jan.rain span{color:light-dark(#0e4fa3,#8cc0ff);font-weight:500}
+</style>
 <section class="box" id="boxPrev" hidden>
-  <h3>Próximas horas</h3>
+  <h3>Próximas horas (previsão do aeroporto)</h3>
   <div class="prev" id="prev"></div>
-</section>
-<section class="box" id="boxTl" hidden>
-  <h3>Últimas 12 horas</h3>
-  <div class="tl" id="tl"></div>
-  <div class="tlh" id="tlh"></div>
-  <div class="leg"><span><b style="background:light-dark(#cfe7da,#1e4a36)"></b>Seco</span><span><b style="background:#e3a43a"></b>Chuva por perto</span><span><b style="background:var(--sky)"></b>Chuva</span></div>
+  <div class="jan" id="jan" hidden><b id="janNome"></b><span id="janTxt"></span></div>
 </section>
 
 <style>
-.list{display:grid;gap:10px;margin-top:18px}
-.cam{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;min-height:64px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font:700 18px "Red Hat Display",sans-serif}
-.cam span{color:var(--sky);font-size:15px;white-space:nowrap}
-.cam:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:46px}
+.tl i{display:block;border-radius:5px;height:12px;background:var(--dry)}
+.tl i.perto{height:26px;background:#e3a43a}.tl i.chuva{height:44px;background:var(--sky)}
+.tlh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:5px;font-size:12px;color:var(--mut);text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px;color:var(--mut)}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style>
-<nav class="list">
-  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-esplanada" target="_blank" rel="noopener">Esplanada <span>Abrir →</span></a>
-  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-mane-garrincha" target="_blank" rel="noopener">Mané Garrincha <span>Abrir →</span></a>
-  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-parque-da-cidade" target="_blank" rel="noopener">Parque da Cidade <span>Abrir →</span></a>
-  <a class="cam" href="https://autistan.ong.br/webcam/" target="_blank" rel="noopener">Eixo Monumental · sem anúncios <span>Abrir →</span></a>
-</nav>
+<section class="box" id="boxTl" hidden>
+  <h3>Últimas 12 horas no aeroporto</h3>
+  <div class="tl" id="tl"></div>
+  <div class="tlh" id="tlh"></div>
+  <div class="leg"><span><b style="background:var(--dry)"></b>Seco</span><span><b style="background:#e3a43a"></b>Chuva por perto</span><span><b style="background:var(--sky)"></b>Chuva</span></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .wd{font-size:11px;color:var(--mut);font-weight:700}
+.cal .d{border-radius:8px;padding:3px 0 4px;font-size:12px;color:var(--mut);background:light-dark(#f4f2ee,#101a30)}
+.cal .d.hoje{outline:2px solid var(--sky)}
+.cal .d u{display:flex;gap:2px;justify-content:center;margin-top:3px;text-decoration:none}
+.cal .d u s{display:block;width:9px;height:9px;border-radius:3px;background:transparent;border:1px solid var(--line)}
+.cal s.seco{background:var(--dry);border-color:transparent}.cal s.molhada{background:#e3a43a;border-color:transparent}.cal s.chuva{background:var(--sky);border-color:transparent}
+.sum{margin-top:10px;font-size:15px}
+</style>
+<section class="box" id="boxHist" hidden>
+  <h3 id="histTit">Histórico do mês</h3>
+  <div class="cal" id="cal"></div>
+  <div class="leg"><span>Quadrado da esquerda: ida (6h–8h30) · da direita: volta (17h–19h30)</span></div>
+  <div class="sum" id="histSum"></div>
+</section>
+
+<style>
+.list{display:grid;gap:8px}
+.cam{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:56px;border-radius:14px;background:light-dark(#f4f2ee,#101a30);color:inherit;text-decoration:none;font:700 16px "Red Hat Display",sans-serif}
+.cam span{color:var(--sky);font-size:14px;white-space:nowrap}
+.foot{margin-top:16px;font-size:12px;color:var(--mut);text-align:center}
+.foot a{color:inherit}
+</style>
+<section class="box">
+  <h3>Câmeras</h3>
+  <nav class="list">
+    <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-esplanada" target="_blank" rel="noopener">Torre de TV · Esplanada <span>Abrir →</span></a>
+    <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-mane-garrincha" target="_blank" rel="noopener">Torre de TV · Mané Garrincha <span>Abrir →</span></a>
+    <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-parque-da-cidade" target="_blank" rel="noopener">Torre de TV · Parque da Cidade <span>Abrir →</span></a>
+    <a class="cam" href="https://autistan.ong.br/webcam/" target="_blank" rel="noopener">Eixo Monumental · sem anúncios <span>Abrir →</span></a>
+  </nav>
+</section>
+<p class="foot">Dados: Aeroporto de Brasília (aviationweather.gov), radar <a href="https://www.rainviewer.com/">RainViewer</a>, alertas <a href="https://alertas2.inmet.gov.br/">INMET</a>. Estimativas — confira as câmeras.</p>
 
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
+const TZ={timeZone:'America/Sao_Paulo'};
+const DEST={poupex:{nome:'POUPEX',ll:'-15.77639,-47.92571'},valpa:{nome:'Valparaíso',ll:'-16.0686,-47.9764'}};
 const icons={
   seco:'<circle cx="28" cy="28" r="11" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M28 6v6M28 44v6M6 28h6M44 28h6M12.4 12.4l4.3 4.3M39.3 39.3l4.3 4.3M12.4 43.6l4.3-4.3M39.3 16.7l4.3-4.3"/></g>',
   molhada:'<path d="M6 40h44" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 10c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z" fill="#fff"/><path d="M12 47c3-2 6-2 9 0s6 2 9 0 6-2 9 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>',
   chuva:'<path d="M16 32a9 9 0 0 1 1.5-17.9A12 12 0 0 1 40 16a8 8 0 0 1 0 16z" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 38l-3 8M28 38l-3 8M38 38l-3 8"/></g>',
   na:'<circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="3"/><path d="M28 18v12M28 36v1" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'
 };
+let data=null,hist=null;
+let sentido=(+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,...TZ})<12)?'poupex':'valpa';
+
+function setDest(){
+  const d=DEST[sentido];
+  $('waze').href='https://waze.com/ul?ll='+d.ll+'&navigate=yes';
+  $('gmaps').href='https://www.google.com/maps/dir/?api=1&destination='+d.ll+'&travelmode=driving';
+  $('destTxt').textContent='Destino: '+(sentido==='poupex'?'POUPEX (ida)':'Valparaíso (volta)');
+}
+$('swap').addEventListener('click',()=>{sentido=sentido==='poupex'?'valpa':'poupex';setDest()});
+setDest();
+
+function resumo(d){
+  if(!d)return 'Câmeras de Brasília';
+  let t='🌧️ Brasília agora: '+d.titulo+'. '+d.detalhe;
+  if(d.rota)t+='\nTrajeto: '+d.rota.texto+(d.rota.tendencia?' '+d.rota.tendencia:'');
+  if(d.janela)t+='\n'+d.janela.nome+': '+d.janela.texto;
+  return t;
+}
+$('share').addEventListener('click',async()=>{
+  const url=location.origin+location.pathname,text=resumo(data);
+  try{if(navigator.share){await navigator.share({title:'Chuva no trajeto',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener');
+});
+
 function show(d){
   const st=$('st');
   const e=['seco','molhada','chuva'].includes(d&&d.estado)?d.estado:'na';
@@ -136,10 +223,9 @@ function show(d){
   if(d&&d.atualizado){
     const at=new Date(d.atualizado);
     if(!isNaN(at)){
-      const h=at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
       const old=Date.now()-at>2.5*3600e3;
       st.classList.toggle('old',old);
-      t=(old?'Desatualizado · ':'')+'Observação do Aeroporto de Brasília às '+h;
+      t=(old?'⚠ Desatualizado · ':'')+'Aeroporto de Brasília às '+at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',...TZ});
     }
   }
   $('upd').textContent=t;
@@ -147,18 +233,28 @@ function show(d){
   const f=$('facts');f.textContent='';
   const pill=(txt,al)=>{const s=document.createElement('span');s.textContent=txt;if(al)s.className='al';f.appendChild(s)};
   if(d&&typeof d.temp==='number')pill(d.temp+'°C');
-  if(d&&d.vis_txt){
-    const fen=d.fenomeno?' · '+d.fenomeno:'';
-    pill((d.vis_alerta?'Visibilidade baixa: ':'Visibilidade ')+d.vis_txt+fen,!!d.vis_alerta);
+  if(d&&d.vis_txt)pill((d.vis_alerta?'Visibilidade baixa: ':'Visibilidade ')+d.vis_txt+(d.fenomeno?' · '+d.fenomeno:''),!!d.vis_alerta);
+
+  const al=$('alertas');al.textContent='';
+  for(const a of (d&&Array.isArray(d.alertas)?d.alertas:[])){
+    const el=document.createElement('a');el.href='https://alertas2.inmet.gov.br/';el.target='_blank';el.rel='noopener';
+    el.className='alert '+(a.grau==='Grande Perigo'?'g3':a.grau==='Perigo'?'g2':'');
+    const b=document.createElement('b');b.textContent='⚠ INMET: '+a.evento+' ('+a.grau+') · '+a.quando;
+    const s=document.createElement('span');s.textContent=String(a.descricao||'');
+    el.append(b,s);al.appendChild(el);
   }
 
   const ro=d&&d.rota;
-  const re=$('rota');re.className='rota '+(ro&&['chuva','perto'].includes(ro.estado)?ro.estado:'');
+  $('rota').className='rota '+(ro&&['chuva','perto'].includes(ro.estado)?ro.estado:'');
   $('rotaTxt').textContent=ro&&ro.texto?String(ro.texto):'Radar indisponível no momento.';
+  $('tend').hidden=!(ro&&ro.tendencia);if(ro&&ro.tendencia)$('tend').textContent=String(ro.tendencia);
 
   const p=d&&d.previsao;
   $('boxPrev').hidden=!p;
   if(p){$('prev').textContent=String(p.texto||'');$('prev').classList.toggle('rain',!!p.chuva)}
+  const j=d&&d.janela;
+  $('jan').hidden=!j;
+  if(j){$('janNome').textContent=String(j.nome);$('janTxt').textContent=String(j.texto);$('jan').classList.toggle('rain',!!j.chuva)}
 
   const l=Array.isArray(d&&d.linha)?d.linha.slice(-12):[];
   $('boxTl').hidden=!l.length;
@@ -167,24 +263,48 @@ function show(d){
   for(let i=0;i<12;i++){
     const it=l[i-pad];const b=document.createElement('i');const lab=document.createElement('span');
     if(it){
-      const e=['chuva','perto'].includes(it.e)?it.e:'seco';
-      b.className=e;b.title=String(it.h)+' · '+(e==='chuva'?'chuva':e==='perto'?'chuva por perto':'seco');
+      const k=['chuva','perto'].includes(it.e)?it.e:'seco';
+      b.className=k;b.title=String(it.h);
       if((i-pad)%3===0||i===11)lab.textContent=String(it.h);
     }else b.style.visibility='hidden';
     tl.appendChild(b);th.appendChild(lab);
   }
 }
-let data=null;
-async function load(){
-  try{
-    const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});
-    if(r.ok)data=await r.json();
-  }catch(e){}
-  show(data);
+
+function showHist(h){
+  if(!h||typeof h!=='object'){$('boxHist').hidden=true;return}
+  const now=new Date(new Date().toLocaleString('en-US',TZ));
+  const y=now.getFullYear(),m=now.getMonth(),dias=new Date(y,m+1,0).getDate(),ini=new Date(y,m,1).getDay();
+  const mes=now.toLocaleDateString('pt-BR',{month:'long'});
+  $('histTit').textContent='Histórico de '+mes;
+  const cal=$('cal');cal.textContent='';
+  for(const w of ['D','S','T','Q','Q','S','S']){const e=document.createElement('div');e.className='wd';e.textContent=w;cal.appendChild(e)}
+  for(let i=0;i<ini;i++)cal.appendChild(document.createElement('div'));
+  let chIda=0,chVolta=0,reg=0;
+  for(let dd=1;dd<=dias;dd++){
+    const key=y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
+    const r=h[key]||{};
+    const c=document.createElement('div');c.className='d'+(dd===now.getDate()?' hoje':'');
+    c.appendChild(document.createTextNode(String(dd)));
+    const u=document.createElement('u');
+    for(const k of ['ida','volta']){const s=document.createElement('s');const v=r[k];if(['seco','molhada','chuva'].includes(v))s.className=v;s.title=k+': '+(v||'sem registro');u.appendChild(s)}
+    c.appendChild(u);cal.appendChild(c);
+    if(r.ida||r.volta)reg++;
+    if(r.ida&&r.ida!=='seco')chIda++;if(r.volta&&r.volta!=='seco')chVolta++;
+  }
+  $('histSum').textContent=reg?('Pista molhada ou chuva em '+chIda+' idas e '+chVolta+' voltas este mês.'):'Os registros começam a aparecer a partir da próxima ida ou volta.';
+  $('boxHist').hidden=false;
 }
+
+async function load(){
+  try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(r.ok)data=await r.json()}catch(e){}
+  try{const r=await fetch('history.json?t='+Date.now(),{cache:'no-store'});hist=r.ok?await r.json():{}}catch(e){hist={}}
+  show(data);showHist(hist);
+}
+$('refresh').addEventListener('click',()=>{load();window.dispatchEvent(new Event('radar-refresh'))});
 load();
 setInterval(load,5*60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();window.dispatchEvent(new Event('radar-refresh'))}});
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -192,8 +312,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 {
 const $=id=>document.getElementById(id);
 if(window.L){
-  const map=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
+  const touch=L.Browser.mobile||('ontouchstart' in window);
+  const map=L.map('map',{scrollWheelZoom:false,dragging:!touch,tap:false,touchZoom:true,zoomSnap:.5});
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'© OpenStreetMap'}).addTo(map);
+  if(touch){map.on('zoomstart',()=>map.dragging.enable())}
   let frames=[],layers={},idx=0,timer=null,host='';
   const tfmt=t=>new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
   function layer(f){
@@ -203,24 +325,26 @@ if(window.L){
   function show(i){
     if(!frames.length)return;
     idx=(i+frames.length)%frames.length;
-    frames.forEach((f,k)=>{if(layers[f.path])layers[f.path].setOpacity(k===idx?.7:0)});
+    Object.values(layers).forEach(l=>l.setOpacity(0));
     layer(frames[idx]).setOpacity(.7);
     if(timer)layer(frames[(idx+1)%frames.length]);
-    $('rtime').textContent='Radar das '+tfmt(frames[idx].time)+(idx===frames.length-1?' (mais recente)':'');
+    $('rtime').textContent='Radar das '+tfmt(frames[idx].time)+(idx===frames.length-1?' (agora)':'');
   }
   async function loadRadar(){
     try{
       const m=await (await fetch('https://api.rainviewer.com/public/weather-maps.json',{cache:'no-store'})).json();
+      const keep=new Set(((m.radar&&m.radar.past)||[]).map(f=>f.path));
+      for(const k of Object.keys(layers))if(!keep.has(k)){map.removeLayer(layers[k]);delete layers[k]}
       host=m.host;frames=(m.radar&&m.radar.past)||[];
       if(!timer)show(frames.length-1);
     }catch(e){$('rtime').textContent='Radar indisponível agora.'}
   }
   fetch('route.json').then(r=>r.json()).then(pts=>{
-    const line=L.polyline(pts,{color:'#f2b705',weight:5,opacity:.95}).addTo(map);
+    const line=L.polyline(pts,{color:'#f2b705',weight:6,opacity:.95}).addTo(map);
     L.polyline(pts,{color:'#7a4d00',weight:1.5,opacity:.9}).addTo(map);
-    const dot=(p,t)=>L.circleMarker(p,{radius:6,color:'#fff',weight:2,fillColor:'#7a4d00',fillOpacity:1}).addTo(map).bindTooltip(t,{permanent:true,direction:'right',offset:[8,0]});
+    const dot=(p,t)=>L.circleMarker(p,{radius:7,color:'#fff',weight:2,fillColor:'#7a4d00',fillOpacity:1}).addTo(map).bindTooltip(t,{permanent:true,direction:'right',offset:[8,0]});
     dot(pts[0],'Valparaíso');dot(pts[pts.length-1],'POUPEX');
-    map.fitBounds(line.getBounds(),{padding:[28,28]});
+    map.fitBounds(line.getBounds(),{padding:[24,24]});
   }).catch(()=>map.setView([-15.92,-47.96],11));
   $('play').addEventListener('click',()=>{
     if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Animar 2 h';show(frames.length-1);return}
@@ -228,6 +352,7 @@ if(window.L){
     $('play').textContent='❚❚ Parar';show(0);
     timer=setInterval(()=>show(idx+1),700);
   });
+  window.addEventListener('radar-refresh',loadRadar);
   loadRadar();setInterval(loadRadar,5*60000);
 }else{$('rtime').textContent='Mapa indisponível.'}
 }

@@ -24,16 +24,17 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
-          pip install --quiet pillow
+          pip install --quiet pillow numpy
           python scripts/update_status.py
       - name: Salvar se mudou
         run: |
-          if git diff --quiet -- status.json; then
+          git add -N history.json 2>/dev/null || true
+          if git diff --quiet -- status.json history.json; then
             echo "Sem mudança"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add status.json
+          git add status.json history.json
           git commit -m "Atualiza aviso de chuva"
           git push
