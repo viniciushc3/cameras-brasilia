@@ -1,7 +1,67 @@
 {
-  "estado": "seco",
-  "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 3 horas. Pista deve estar seca.",
-  "atualizado": "2026-12-08T11:00:00Z",
-  "metar": "METAR SBBR 081100Z 21003KT 170V260 9999 FEW020 BKN100 22/16 Q1020"
+  "estado": "molhada",
+  "titulo": "Chuva por perto",
+  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
+  "atualizado": "2026-12-08T18:00:00Z",
+  "temp": 27,
+  "vis_m": 9999,
+  "vis_txt": "10 km ou mais",
+  "vis_alerta": false,
+  "fenomeno": null,
+  "linha": [
+    {
+      "h": "04h",
+      "e": "seco"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
+    },
+    {
+      "h": "06h",
+      "e": "seco"
+    },
+    {
+      "h": "07h",
+      "e": "seco"
+    },
+    {
+      "h": "08h",
+      "e": "seco"
+    },
+    {
+      "h": "09h",
+      "e": "seco"
+    },
+    {
+      "h": "10h",
+      "e": "seco"
+    },
+    {
+      "h": "11h",
+      "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "seco"
+    },
+    {
+      "h": "14h",
+      "e": "seco"
+    },
+    {
+      "h": "15h",
+      "e": "perto"
+    }
+  ],
+  "previsao": {
+    "texto": "Trovoada possível entre 15h e 18h (chance de 30%).",
+    "chuva": true
+  },
+  "metar": "METAR SBBR 081800Z 15005KT 090V250 9999 VCTS SCT040 FEW045CB BKN100 27/18 Q1018",
+  "resumos": {}
 }

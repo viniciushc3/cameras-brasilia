@@ -2,7 +2,7 @@ name: Atualizar aviso de chuva
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # a cada 30 minutos
+    - cron: "7,22,37,52 * * * *"   # a cada 15 minutos
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Ler METAR e gerar status.json
+      - name: Ler METAR/TAF, gerar status.json e enviar avisos
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/update_status.py
       - name: Salvar se mudou
         run: |

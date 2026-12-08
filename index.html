@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Câmeras de Brasília</title>
 <meta name="description" content="Página simples para saber se está chovendo em Brasília e se a pista deve estar molhada, com atalhos para as câmeras ao vivo da Torre de TV: Esplanada, Mané Garrincha e Parque da Cidade. Um cartão grande no topo mostra o estado atual (seco, chovendo ou pista molhada) a partir da observação meteorológica do aeroporto. Lembra um painel de condições da estrada ou um widget de clima.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6fd1">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chuva BSB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -39,13 +45,43 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
 .st p{margin:4px 0 0;opacity:.92}
 .st small{display:block;font-size:13px;opacity:.85}
 .st.old small{opacity:1;font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:500;white-space:nowrap}
+.facts span.al{background:#fff;color:#8a4b00}
+.facts:empty{display:none}
 </style>
 <section class="st" id="st" aria-live="polite">
   <div class="row">
     <svg id="ico" viewBox="0 0 56 56" aria-hidden="true"></svg>
     <div><h2 id="tit">Carregando…</h2><p id="det">Buscando a última observação.</p></div>
   </div>
+  <div class="facts" id="facts"></div>
   <small id="upd"></small>
+</section>
+
+<style>
+.box{margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.box h3{margin:0 0 6px;font:700 13px "Red Hat Display",sans-serif;color:var(--mut)}
+.prev{font-size:17px;font-weight:500}
+.prev.rain{color:light-dark(#0e4fa3,#8cc0ff)}
+.tl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:46px;margin-top:4px}
+.tl i{display:block;border-radius:5px;height:12px;background:light-dark(#cfe7da,#1e4a36)}
+.tl i.perto{height:26px;background:#e3a43a}
+.tl i.chuva{height:44px;background:var(--sky)}
+.tlh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:5px;font-size:12px;color:var(--mut);text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px;color:var(--mut)}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.box[hidden]{display:none}
+</style>
+<section class="box" id="boxPrev" hidden>
+  <h3>Próximas horas</h3>
+  <div class="prev" id="prev"></div>
+</section>
+<section class="box" id="boxTl" hidden>
+  <h3>Últimas 12 horas</h3>
+  <div class="tl" id="tl"></div>
+  <div class="tlh" id="tlh"></div>
+  <div class="leg"><span><b style="background:light-dark(#cfe7da,#1e4a36)"></b>Seco</span><span><b style="background:#e3a43a"></b>Chuva por perto</span><span><b style="background:var(--sky)"></b>Chuva</span></div>
 </section>
 
 <style>
@@ -88,6 +124,32 @@ function show(d){
     }
   }
   $('upd').textContent=t;
+
+  const f=$('facts');f.textContent='';
+  const pill=(txt,al)=>{const s=document.createElement('span');s.textContent=txt;if(al)s.className='al';f.appendChild(s)};
+  if(d&&typeof d.temp==='number')pill(d.temp+'°C');
+  if(d&&d.vis_txt){
+    const fen=d.fenomeno?' · '+d.fenomeno:'';
+    pill((d.vis_alerta?'Visibilidade baixa: ':'Visibilidade ')+d.vis_txt+fen,!!d.vis_alerta);
+  }
+
+  const p=d&&d.previsao;
+  $('boxPrev').hidden=!p;
+  if(p){$('prev').textContent=String(p.texto||'');$('prev').classList.toggle('rain',!!p.chuva)}
+
+  const l=Array.isArray(d&&d.linha)?d.linha.slice(-12):[];
+  $('boxTl').hidden=!l.length;
+  const tl=$('tl'),th=$('tlh');tl.textContent='';th.textContent='';
+  const pad=12-l.length;
+  for(let i=0;i<12;i++){
+    const it=l[i-pad];const b=document.createElement('i');const lab=document.createElement('span');
+    if(it){
+      const e=['chuva','perto'].includes(it.e)?it.e:'seco';
+      b.className=e;b.title=String(it.h)+' · '+(e==='chuva'?'chuva':e==='perto'?'chuva por perto':'seco');
+      if((i-pad)%3===0||i===11)lab.textContent=String(it.h);
+    }else b.style.visibility='hidden';
+    tl.appendChild(b);th.appendChild(lab);
+  }
 }
 let data=null;
 async function load(){
