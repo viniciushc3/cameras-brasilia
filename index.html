@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmeras de Brasília</title>
+<meta name="description" content="Página simples para saber se está chovendo em Brasília e se a pista deve estar molhada, com atalhos para as câmeras ao vivo da Torre de TV: Esplanada, Mané Garrincha e Parque da Cidade. Um cartão grande no topo mostra o estado atual (seco, chovendo ou pista molhada) a partir da observação meteorológica do aeroporto. Lembra um painel de condições da estrada ou um widget de clima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: prático, uma olhada e pronto
+   IDEA: placa de condições da via — a resposta primeiro, as câmeras depois
+   PICTURE: o cartão de estado, cor cheia conforme a condição
+   COLOUR and TYPE: concreto #f4f2ee, seco #1f8a5b, molhado #c27c00, chuva #1f6fd1; Red Hat
+   LAYOUT: título, cartão de estado, três links grandes */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0c1424);--card:light-dark(#fff,#15203a);--ink:light-dark(#121826,#eef2f8);--mut:light-dark(#5a6372,#9aa6ba);--sky:light-dark(#1f6fd1,#5aa2ff);--line:light-dark(#e2ded6,#24314f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
+</style>
+<h1>Câmeras de Brasília</h1>
+
+<style>
+.st{border-radius:20px;padding:22px 22px 18px;color:#fff;background:#6b7385;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:background .3s}
+.st.seco{background:#1f8a5b}.st.molhada{background:#c27c00}.st.chuva{background:#1f6fd1}
+.st .row{display:flex;align-items:center;gap:16px}
+.st svg{flex:none;width:56px;height:56px}
+.st h2{font-size:clamp(28px,7vw,38px);font-weight:700}
+.st p{margin:4px 0 0;opacity:.92}
+.st small{display:block;font-size:13px;opacity:.85}
+.st.old small{opacity:1;font-weight:500}
+</style>
+<section class="st" id="st" aria-live="polite">
+  <div class="row">
+    <svg id="ico" viewBox="0 0 56 56" aria-hidden="true"></svg>
+    <div><h2 id="tit">Carregando…</h2><p id="det">Buscando a última observação.</p></div>
+  </div>
+  <small id="upd"></small>
+</section>
+
+<style>
+.list{display:grid;gap:10px;margin-top:18px}
+.cam{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;min-height:64px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;font:700 18px "Red Hat Display",sans-serif}
+.cam span{color:var(--sky);font-size:15px;white-space:nowrap}
+.cam:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+</style>
+<nav class="list">
+  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-esplanada" target="_blank" rel="noopener">Esplanada <span>Abrir →</span></a>
+  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-mane-garrincha" target="_blank" rel="noopener">Mané Garrincha <span>Abrir →</span></a>
+  <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-parque-da-cidade" target="_blank" rel="noopener">Parque da Cidade <span>Abrir →</span></a>
+</nav>
+
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const icons={
+  seco:'<circle cx="28" cy="28" r="11" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M28 6v6M28 44v6M6 28h6M44 28h6M12.4 12.4l4.3 4.3M39.3 39.3l4.3 4.3M12.4 43.6l4.3-4.3M39.3 16.7l4.3-4.3"/></g>',
+  molhada:'<path d="M6 40h44" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M28 10c6 8 9 13 9 17a9 9 0 0 1-18 0c0-4 3-9 9-17z" fill="#fff"/><path d="M12 47c3-2 6-2 9 0s6 2 9 0 6-2 9 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>',
+  chuva:'<path d="M16 32a9 9 0 0 1 1.5-17.9A12 12 0 0 1 40 16a8 8 0 0 1 0 16z" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M18 38l-3 8M28 38l-3 8M38 38l-3 8"/></g>',
+  na:'<circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="3"/><path d="M28 18v12M28 36v1" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>'
+};
+function show(d){
+  const st=$('st');
+  const e=['seco','molhada','chuva'].includes(d&&d.estado)?d.estado:'na';
+  st.className='st '+(e==='na'?'':e);
+  $('ico').innerHTML=icons[e];
+  $('tit').textContent=d&&d.titulo?String(d.titulo):'Sem informação';
+  $('det').textContent=d&&d.detalhe?String(d.detalhe):'Ainda não há observação registrada.';
+  let t='';
+  if(d&&d.atualizado){
+    const at=new Date(d.atualizado);
+    if(!isNaN(at)){
+      const h=at.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+      const old=Date.now()-at>2.5*3600e3;
+      st.classList.toggle('old',old);
+      t=(old?'Desatualizado · ':'')+'Observação do Aeroporto de Brasília às '+h;
+    }
+  }
+  $('upd').textContent=t;
+}
+let data=null;
+async function load(){
+  try{
+    const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok)data=await r.json();
+  }catch(e){}
+  show(data);
+}
+load();
+setInterval(load,5*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
