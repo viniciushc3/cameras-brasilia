@@ -57,13 +57,28 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 <div id="alertas"></div>
 
 <style>
+#cards{display:flex;flex-direction:column;gap:12px}
+#cards>*{margin:0!important;position:relative}
+.grip{position:absolute;top:6px;right:6px;z-index:2;min-height:36px;width:36px;padding:0;border-radius:10px;font-size:18px;line-height:1;color:var(--mut);background:transparent;border:0;cursor:grab;touch-action:none}
+.st .grip,.grp .grip{color:rgba(255,255,255,.85)}
+.grp .grip{color:var(--mut);top:-4px}
+.grip:active{cursor:grabbing}
+.box h3,.dec>div{padding-right:34px}
+.st .row{padding-right:30px}
+.ghost{opacity:.35}
+.chosen{box-shadow:0 10px 30px rgba(0,0,0,.25);transform:scale(1.01)}
+.grp{padding-top:30px}
+</style>
+<main id="cards">
+
+<style>
 .dec{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;padding:14px 16px;border-radius:18px;background:var(--card);border:2px solid #1f8a5b}
 .dec.atencao{border-color:#e0a800}.dec.espera{border-color:#e86a00}.dec.chuva{border-color:var(--sky)}
 .dec i{flex:none;font-style:normal;font-size:28px;line-height:1}
 .dec b{display:block;font:700 clamp(20px,5.6vw,24px)/1.15 "Red Hat Display",sans-serif}
 .dec span{display:block;margin-top:3px;font-size:15px;color:var(--mut)}
 </style>
-<section class="dec" id="dec" hidden aria-live="polite"><i id="decIco">✅</i><div><b id="decTit"></b><span id="decTxt"></span></div></section>
+<section class="dec" id="dec" data-id="decisao" data-nome="Posso sair agora?" hidden aria-live="polite"><i id="decIco">✅</i><div><b id="decTit"></b><span id="decTxt"></span></div></section>
 
 <style>
 .st{border-radius:20px;padding:18px;color:#fff;background:#6b7385;display:flex;flex-direction:column;gap:12px;transition:background .3s}
@@ -79,7 +94,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .st small{font-size:13px;opacity:.88}
 .st.old small{opacity:1;font-weight:700}
 </style>
-<section class="st" id="st" aria-live="polite">
+<section class="st" id="st" data-id="estado" data-nome="Estado da pista" aria-live="polite">
   <div class="row">
     <svg id="ico" viewBox="0 0 56 56" aria-hidden="true"></svg>
     <div><h2 id="tit">Carregando…</h2><p id="det">Buscando a última observação.</p></div>
@@ -89,18 +104,20 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 </section>
 
 <style>
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .acts .btn,.acts button{flex-direction:column;gap:2px;min-height:62px;padding:6px 4px;font-size:14px;text-align:center;line-height:1.15}
 .acts i{font-style:normal;font-size:20px}
 .dest{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mut)}
 .dest button{min-height:32px;padding:0 10px;font-size:13px;border-radius:10px}
 </style>
+<div class="grp" data-id="acoes" data-nome="Ações rápidas">
 <nav class="acts" aria-label="Ações rápidas">
   <a class="btn" id="waze" target="_blank" rel="noopener"><i>🚗</i>Waze</a>
   <a class="btn" id="gmaps" target="_blank" rel="noopener"><i>🗺️</i>Google Maps</a>
   <button id="share" type="button"><i>📤</i>Compartilhar</button>
 </nav>
 <div class="dest"><span id="destTxt"></span><button id="swap" type="button">⇄ Trocar sentido</button></div>
+</div>
 
 <style>
 .rota{display:flex;align-items:flex-start;gap:10px;font-size:17px;font-weight:500}
@@ -112,7 +129,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .mapbar span{margin-left:auto;text-align:right}
 .leaflet-container{font:12px "Red Hat Text",sans-serif}
 </style>
-<section class="box">
+<section class="box" data-id="trajeto" data-nome="Seu trajeto">
   <h3>Seu trajeto · Valparaíso → BR-040 → EPIA → POUPEX</h3>
   <div class="rota" id="rota"><i></i><span id="rotaTxt">Verificando o radar…</span></div>
   <p class="tend" id="tend" hidden></p>
@@ -128,7 +145,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .jan span{font-size:16px}
 .jan.rain span{color:light-dark(#0e4fa3,#8cc0ff);font-weight:500}
 </style>
-<section class="box" id="boxPrev" hidden>
+<section class="box" id="boxPrev" data-id="previsao" data-nome="Próximas horas" hidden>
   <h3>Próximas horas (previsão do aeroporto)</h3>
   <div class="prev" id="prev"></div>
   <div class="jan" id="jan" hidden><b id="janNome"></b><span id="janTxt"></span></div>
@@ -142,7 +159,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px;color:var(--mut)}
 .leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 </style>
-<section class="box" id="boxTl" hidden>
+<section class="box" id="boxTl" data-id="linha" data-nome="Últimas 12 horas" hidden>
   <h3>Últimas 12 horas no aeroporto</h3>
   <div class="tl" id="tl"></div>
   <div class="tlh" id="tlh"></div>
@@ -159,7 +176,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .cal s.seco{background:var(--dry);border-color:transparent}.cal s.molhada{background:#e3a43a;border-color:transparent}.cal s.chuva{background:var(--sky);border-color:transparent}
 .sum{margin-top:10px;font-size:15px}
 </style>
-<section class="box" id="boxHist" hidden>
+<section class="box" id="boxHist" data-id="historico" data-nome="Histórico" hidden>
   <h3 id="histTit">Histórico do mês</h3>
   <div class="cal" id="cal"></div>
   <div class="leg"><span>Quadrado da esquerda: ida (6h–8h30) · da direita: volta (17h–19h30)</span></div>
@@ -173,7 +190,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .foot{margin-top:16px;font-size:12px;color:var(--mut);text-align:center}
 .foot a{color:inherit}
 </style>
-<section class="box">
+<section class="box" data-id="cameras" data-nome="Câmeras">
   <h3>Câmeras</h3>
   <nav class="list">
     <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-esplanada" target="_blank" rel="noopener">Torre de TV · Esplanada <span>Abrir →</span></a>
@@ -182,6 +199,8 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
     <a class="cam" href="https://autistan.ong.br/webcam/" target="_blank" rel="noopener">Eixo Monumental · sem anúncios <span>Abrir →</span></a>
   </nav>
 </section>
+</main>
+<p class="foot" style="margin-bottom:4px">Arraste pelo ⠿ para mudar a ordem dos cartões. <button id="resetOrd" type="button" style="min-height:32px;font-size:13px;padding:0 10px;border-radius:10px">Restaurar ordem</button></p>
 <p class="foot">Dados: Aeroporto de Brasília (aviationweather.gov), radar <a href="https://www.rainviewer.com/">RainViewer</a>, alertas <a href="https://alertas2.inmet.gov.br/">INMET</a>. Estimativas — confira as câmeras.</p>
 
 </div>
@@ -324,6 +343,35 @@ $('refresh').addEventListener('click',()=>{load();window.dispatchEvent(new Event
 load();
 setInterval(load,5*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();window.dispatchEvent(new Event('radar-refresh'))}});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const box=document.getElementById('cards');
+const KEY='ordemCards';
+const padrao=[...box.children].map(e=>e.dataset.id);
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify([...box.children].map(e=>e.dataset.id)))}catch(e){}};
+function aplicar(ordem){
+  const ids=ordem.filter(id=>box.querySelector(':scope>[data-id="'+id+'"]'));
+  for(const id of padrao)if(!ids.includes(id))ids.splice(padrao.indexOf(id),0,id);
+  for(const id of ids)box.appendChild(box.querySelector(':scope>[data-id="'+id+'"]'));
+}
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(o))aplicar(o)}catch(e){}
+for(const el of box.children){
+  const g=document.createElement('button');g.type='button';g.className='grip';g.textContent='⠿';
+  g.setAttribute('aria-label','Mover cartão '+(el.dataset.nome||'')+' (setas para cima e para baixo)');
+  g.addEventListener('keydown',ev=>{
+    if(ev.key==='ArrowUp'&&el.previousElementSibling){box.insertBefore(el,el.previousElementSibling);ev.preventDefault();g.focus();salvar()}
+    if(ev.key==='ArrowDown'&&el.nextElementSibling){box.insertBefore(el.nextElementSibling,el);ev.preventDefault();g.focus();salvar()}
+  });
+  el.appendChild(g);
+}
+if(window.Sortable){
+  Sortable.create(box,{handle:'.grip',animation:180,ghostClass:'ghost',chosenClass:'chosen',delayOnTouchOnly:false,
+    scroll:true,scrollSensitivity:90,scrollSpeed:14,onEnd:()=>{salvar();window.dispatchEvent(new Event('resize'))}});
+}
+document.getElementById('resetOrd').addEventListener('click',()=>{aplicar(padrao);try{localStorage.removeItem(KEY)}catch(e){};window.dispatchEvent(new Event('resize'))});
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

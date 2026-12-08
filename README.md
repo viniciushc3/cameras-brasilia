@@ -14,6 +14,7 @@ Página simples para ver se está chovendo em Brasília e se a pista deve estar 
 - **Próximas horas:** previsão oficial do aeroporto (TAF) para as próximas 12 horas, e a previsão da próxima viagem (volta 17h–19h30 ou ida 6h–8h30), com aviso de levar a capa.
 - **Alertas oficiais do INMET** (tempestade, chuvas intensas, vendaval, granizo) para o Distrito Federal e o Leste Goiano.
 - **Direção da chuva:** comparando o radar de agora com o de 30 min atrás, estima de onde a chuva vem, a velocidade e em quanto tempo chega ou sai do trajeto.
+- **Cartões arrastáveis:** segure o ⠿ no canto de cada cartão e arraste para mudar a ordem (fica salva no aparelho; "Restaurar ordem" volta ao padrão).
 - **Ações rápidas:** abrir o trajeto no Waze ou Google Maps (ida de manhã, volta à tarde; dá para trocar) e compartilhar o estado no WhatsApp.
 - **Histórico do mês:** calendário com o estado da pista na ida e na volta de cada dia (`history.json`).
 - **Últimas 12 horas:** uma barra por hora mostrando quando choveu.
