@@ -63,5 +63,10 @@
     "chuva": true
   },
   "metar": "METAR SBBR 081800Z 15005KT 090V250 9999 VCTS SCT040 FEW045CB BKN100 27/18 Q1018",
-  "resumos": {}
+  "resumos": {},
+  "rota": {
+    "estado": "perto",
+    "texto": "Chuva a cerca de 2 km do trajeto.",
+    "trechos": []
+  }
 }

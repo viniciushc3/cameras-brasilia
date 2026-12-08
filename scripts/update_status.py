@@ -19,6 +19,7 @@ BASE = "https://aviationweather.gov/api/data/"
 METAR_URL = BASE + "metar?ids=SBBR&format=raw&hours=12"
 TAF_URL = BASE + "taf?ids=SBBR&format=raw"
 OUT = "status.json"
+ROUTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "route.json")
 PAGE = "https://viniciushc3.github.io/cameras-brasilia/"
 BRT = timezone(timedelta(hours=-3))
 
@@ -258,6 +259,12 @@ def build(metar_lines, taf_text):
     except Exception as e:  # previsão é extra: não derruba o resto
         print("Falha ao ler TAF:", e)
         st["previsao"] = None
+    try:
+        import radar
+        st["rota"] = radar.checar(json.load(open(ROUTE)))
+    except Exception as e:  # radar é extra: não derruba o resto
+        print("Falha ao ler radar:", e)
+        st["rota"] = None
     st["metar"] = latest["raw"]
     return st
 
@@ -291,6 +298,8 @@ def mensagem(st):
         extra.append(f"visibilidade {st['vis_txt']}" + (f" ({st['fenomeno']})" if st.get("fenomeno") else ""))
     if extra:
         linhas.append(" · ".join(extra))
+    if st.get("rota"):
+        linhas.append("Trajeto: " + st["rota"]["texto"])
     if st.get("previsao"):
         linhas.append(st["previsao"]["texto"])
     return "\n".join(linhas)
@@ -310,6 +319,12 @@ def avisos(old, st):
             ntfy(st["titulo"], mensagem(st), TAGS["molhada"], 4)
         elif st["estado"] == "seco":
             ntfy("Pista secando", "Sem chuva nas últimas 3 horas.", TAGS["seco"], 2)
+
+    # 1b) chuva no trajeto (radar)
+    rota_antes = ((old or {}).get("rota") or {}).get("estado")
+    rota = (st.get("rota") or {}).get("estado")
+    if rota == "chuva" and rota_antes and rota_antes != "chuva" and not in_window(local, *SILENCIO):
+        ntfy("Chuva no seu trajeto", st["rota"]["texto"], ["motorway", "cloud_with_rain"], 4)
 
     # 2) resumo nos horários de saída
     for nome, ini, fim in RESUMOS:

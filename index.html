@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chuva BSB">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +74,23 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
 .leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .box[hidden]{display:none}
 </style>
+<style>
+.rota{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500}
+.rota i{flex:none;width:12px;height:12px;border-radius:50%;background:#1f8a5b}
+.rota.perto i{background:#e3a43a}.rota.chuva i{background:var(--sky)}
+#map{height:min(70vh,380px);border-radius:12px;margin-top:12px;background:light-dark(#e8e6e1,#1b2742);z-index:0}
+.mapbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mut)}
+.mapbar button{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "Red Hat Text",sans-serif;cursor:pointer}
+.mapbar button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mapbar span{margin-left:auto;white-space:nowrap}
+</style>
+<section class="box">
+  <h3>Seu trajeto · Valparaíso → BR-040 → EPIA → POUPEX</h3>
+  <div class="rota" id="rota"><i></i><span id="rotaTxt">Verificando o radar…</span></div>
+  <div id="map" role="img" aria-label="Mapa do radar de chuva com o trajeto"></div>
+  <div class="mapbar"><button id="play" type="button">▶ Animar 2 h</button><span id="rtime"></span></div>
+</section>
+
 <section class="box" id="boxPrev" hidden>
   <h3>Próximas horas</h3>
   <div class="prev" id="prev"></div>
@@ -94,6 +112,7 @@ h1{font-size:clamp(28px,7vw,40px);font-weight:700;margin-bottom:16px}
   <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-esplanada" target="_blank" rel="noopener">Esplanada <span>Abrir →</span></a>
   <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-mane-garrincha" target="_blank" rel="noopener">Mané Garrincha <span>Abrir →</span></a>
   <a class="cam" href="https://www.climaaovivo.com.br/df/brasilia/combo-livre-brasil-21-parque-da-cidade" target="_blank" rel="noopener">Parque da Cidade <span>Abrir →</span></a>
+  <a class="cam" href="https://autistan.ong.br/webcam/" target="_blank" rel="noopener">Eixo Monumental · sem anúncios <span>Abrir →</span></a>
 </nav>
 
 </div>
@@ -133,6 +152,10 @@ function show(d){
     pill((d.vis_alerta?'Visibilidade baixa: ':'Visibilidade ')+d.vis_txt+fen,!!d.vis_alerta);
   }
 
+  const ro=d&&d.rota;
+  const re=$('rota');re.className='rota '+(ro&&['chuva','perto'].includes(ro.estado)?ro.estado:'');
+  $('rotaTxt').textContent=ro&&ro.texto?String(ro.texto):'Radar indisponível no momento.';
+
   const p=d&&d.previsao;
   $('boxPrev').hidden=!p;
   if(p){$('prev').textContent=String(p.texto||'');$('prev').classList.toggle('rain',!!p.chuva)}
@@ -162,6 +185,51 @@ async function load(){
 load();
 setInterval(load,5*60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+if(window.L){
+  const map=L.map('map',{zoomControl:true,attributionControl:true,scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'© OpenStreetMap'}).addTo(map);
+  let frames=[],layers={},idx=0,timer=null,host='';
+  const tfmt=t=>new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
+  function layer(f){
+    if(!layers[f.path])layers[f.path]=L.tileLayer(host+f.path+'/256/{z}/{x}/{y}/2/1_0.png',{opacity:0,maxNativeZoom:7,maxZoom:15,zIndex:5,attribution:'Radar: <a href="https://www.rainviewer.com/">RainViewer</a>'}).addTo(map);
+    return layers[f.path];
+  }
+  function show(i){
+    if(!frames.length)return;
+    idx=(i+frames.length)%frames.length;
+    frames.forEach((f,k)=>{if(layers[f.path])layers[f.path].setOpacity(k===idx?.7:0)});
+    layer(frames[idx]).setOpacity(.7);
+    if(timer)layer(frames[(idx+1)%frames.length]);
+    $('rtime').textContent='Radar das '+tfmt(frames[idx].time)+(idx===frames.length-1?' (mais recente)':'');
+  }
+  async function loadRadar(){
+    try{
+      const m=await (await fetch('https://api.rainviewer.com/public/weather-maps.json',{cache:'no-store'})).json();
+      host=m.host;frames=(m.radar&&m.radar.past)||[];
+      if(!timer)show(frames.length-1);
+    }catch(e){$('rtime').textContent='Radar indisponível agora.'}
+  }
+  fetch('route.json').then(r=>r.json()).then(pts=>{
+    const line=L.polyline(pts,{color:'#f2b705',weight:5,opacity:.95}).addTo(map);
+    L.polyline(pts,{color:'#7a4d00',weight:1.5,opacity:.9}).addTo(map);
+    const dot=(p,t)=>L.circleMarker(p,{radius:6,color:'#fff',weight:2,fillColor:'#7a4d00',fillOpacity:1}).addTo(map).bindTooltip(t,{permanent:true,direction:'right',offset:[8,0]});
+    dot(pts[0],'Valparaíso');dot(pts[pts.length-1],'POUPEX');
+    map.fitBounds(line.getBounds(),{padding:[28,28]});
+  }).catch(()=>map.setView([-15.92,-47.96],11));
+  $('play').addEventListener('click',()=>{
+    if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Animar 2 h';show(frames.length-1);return}
+    if(!frames.length)return;
+    $('play').textContent='❚❚ Parar';show(0);
+    timer=setInterval(()=>show(idx+1),700);
+  });
+  loadRadar();setInterval(loadRadar,5*60000);
+}else{$('rtime').textContent='Mapa indisponível.'}
 }
 </script>
 </body>

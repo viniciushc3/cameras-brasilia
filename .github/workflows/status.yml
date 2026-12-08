@@ -23,7 +23,9 @@ jobs:
       - name: Ler METAR/TAF, gerar status.json e enviar avisos
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python scripts/update_status.py
+        run: |
+          pip install --quiet pillow
+          python scripts/update_status.py
       - name: Salvar se mudou
         run: |
           if git diff --quiet -- status.json; then
