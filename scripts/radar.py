@@ -162,11 +162,13 @@ def checar(route):
         return out
 
     tendencia = None
+    chega_min = chega_trecho = sai_min = None
     if mov and mov["kmh"] >= 5:
         de = nome_rumo((rumo(mov["vx"], mov["vy"]) + 180) % 360)
         base = f"Chuva vindo do {de}, a uns {round(mov['kmh'])} km/h"
         if trechos:
             sai = next((t for t in range(10, 125, 5) if not trechos_com_chuva(mover(t))), None)
+            sai_min = sai
             tendencia = base + (f"; deve sair do trajeto em ~{sai} min." if sai else "; pode durar mais de 2 h no trajeto.")
         elif menor is not None:
             chega = None
@@ -176,6 +178,7 @@ def checar(route):
                     chega = (t, tr[0])
                     break
             if chega:
+                chega_min, chega_trecho = chega
                 tendencia = base + f"; deve chegar em ~{chega[0]} min ({chega[1]})."
             else:
                 tendencia = base + "; não deve passar pelo trajeto na próxima hora e meia."
@@ -191,7 +194,8 @@ def checar(route):
     else:
         estado = "seco"
         texto = "Sem chuva no radar ao longo do trajeto."
-    return {"estado": estado, "texto": texto, "trechos": trechos, "tendencia": tendencia}
+    return {"estado": estado, "texto": texto, "trechos": trechos, "tendencia": tendencia,
+            "chega_min": chega_min, "chega_trecho": chega_trecho, "sai_min": sai_min}
 
 
 if __name__ == "__main__":

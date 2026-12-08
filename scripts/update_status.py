@@ -32,6 +32,8 @@ RESUMOS = [("manha", "06:30", "07:30"), ("tarde", "17:00", "18:00")]
 IDA = ("06:00", "08:30")    # janela da ida (para histórico e previsão)
 VOLTA = ("17:00", "19:30")  # janela da volta
 SILENCIO = ("22:00", "05:30")  # sem avisos de mudança nesse intervalo
+VENTO_ALERTA_KMH = 40   # rajada (ou vento médio a partir de 30 km/h) que gera alerta
+DURACAO_VIAGEM = 40     # minutos, Valparaíso → POUPEX
 
 WX = re.compile(r"^(\+|-|VC)?(MI|BC|PR|DR|BL|SH|TS|FZ)*(DZ|RA|SN|SG|PL|GR|GS|UP|BR|FG|HZ|FU|DU)*$")
 PRECIP = ("DZ", "RA", "GR", "GS", "UP")
@@ -129,13 +131,23 @@ def parse_metar(line):
             if re.fullmatch(r"\d{4}", t):
                 vis = int(t)
                 break
-    temp = None
+    temp = orvalho = None
     for t in toks:
         m = re.fullmatch(r"(M?\d{2})/(M?\d{2})?", t)
         if m:
             temp = int(m.group(1).replace("M", "-"))
+            orvalho = int(m.group(2).replace("M", "-")) if m.group(2) else None
             break
-    return {"t": obs_time(line), "raw": line, "w": w, "vis": vis, "temp": temp}
+    vento = None
+    for t in toks:
+        m = re.fullmatch(r"(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)", t)
+        if m:
+            f = 1.852 if m.group(4) == "KT" else 3.6
+            vento = {"dir": m.group(1), "kmh": round(int(m.group(2)) * f),
+                     "rajada_kmh": round(int(m.group(3)) * f) if m.group(3) else None}
+            break
+    return {"t": obs_time(line), "raw": line, "w": w, "vis": vis, "temp": temp, "orvalho": orvalho,
+            "vento": vento}
 
 
 def estado_obs(o):
@@ -279,7 +291,18 @@ def build(metar_lines, taf_text):
     latest = obs[0]
     t = latest["t"]
     w = latest["w"]
-    ult3 = [o for o in obs[1:] if t - o["t"] <= timedelta(hours=3) and o["w"]["chuva"]]
+    # quanto tempo a pista leva para secar: depende de sol, temperatura e umidade
+    local_h = t.astimezone(BRT).hour
+    noite = local_h >= 18 or local_h < 7
+    spread = (latest["temp"] - latest["orvalho"]) if latest["temp"] is not None and latest["orvalho"] is not None else 5
+    if noite or spread <= 3:
+        secagem, horas_sec = "lenta", 5
+    elif spread >= 8 and (latest["temp"] or 0) >= 24:
+        secagem, horas_sec = "rápida", 2
+    else:
+        secagem, horas_sec = "normal", 3
+    ult3 = [o for o in obs[1:] if t - o["t"] <= timedelta(hours=horas_sec) and o["w"]["chuva"]]
+    motivo_sec = {"lenta": "noite" if noite else "ar úmido", "rápida": "sol e ar seco", "normal": ""}[secagem]
 
     if w["chuva"]:
         det = f"Chuva {w['intensidade']}" + (" com trovoada" if w["trovoada"] else "") + ". Pista molhada."
@@ -289,11 +312,14 @@ def build(metar_lines, taf_text):
               "detalhe": "Pancadas nas proximidades. Pista pode estar molhada."}
     elif ult3 or w["recente"]:
         quando = ult3[0]["t"] if ult3 else t
+        extra = {"lenta": f" Secagem lenta ({motivo_sec}): a pista pode continuar molhada por horas.",
+                 "rápida": f" Secagem rápida ({motivo_sec}).", "normal": ""}[secagem]
         st = {"estado": "molhada", "titulo": "Pista provavelmente molhada",
-              "detalhe": f"Choveu há pouco (por volta das {hm(quando)}). Pode haver água na pista."}
+              "detalhe": f"Choveu por volta das {hm(quando)}. Pode haver água na pista.{extra}"}
     else:
         st = {"estado": "seco", "titulo": "Sem chuva",
-              "detalhe": "Nenhuma chuva nas últimas 3 horas. Pista deve estar seca."}
+              "detalhe": f"Nenhuma chuva nas últimas {horas_sec} horas. Pista deve estar seca."}
+    st["secagem"] = secagem
 
     st["atualizado"] = t.strftime("%Y-%m-%dT%H:%M:%SZ")
     st["temp"] = latest["temp"]
@@ -305,6 +331,14 @@ def build(metar_lines, taf_text):
     else:
         st["vis_txt"] = None
     st["vis_alerta"] = bool((vis is not None and vis < 5000) or fen == "nevoeiro")
+    v = latest["vento"]
+    if v:
+        forte = (v["rajada_kmh"] or 0) >= VENTO_ALERTA_KMH or v["kmh"] >= 30
+        dirs = ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"]
+        de = "variável" if v["dir"] == "VRB" else dirs[int((int(v["dir"]) + 22.5) // 45) % 8]
+        st["vento"] = {**v, "de": de, "alerta": forte}
+    else:
+        st["vento"] = None
     st["fenomeno"] = fen
 
     # linha do tempo: uma entrada por hora, da mais antiga para a mais nova
@@ -328,8 +362,53 @@ def build(metar_lines, taf_text):
     except Exception as e:  # radar é extra: não derruba o resto
         print("Falha ao ler radar:", e)
         st["rota"] = None
+    st["decisao"] = decisao(st)
     st["metar"] = latest["raw"]
     return st
+
+
+def decisao(st):
+    """Resume tudo em: posso sair agora?"""
+    agora = now_utc().astimezone(BRT)
+    rota = st.get("rota") or {}
+    vento = st.get("vento") or {}
+    hhmm = lambda mins: (agora + timedelta(minutes=mins)).strftime("%Hh%M").replace("h00", "h")
+    if rota.get("estado") == "chuva":
+        sai = rota.get("sai_min")
+        if sai is not None and sai <= 45:
+            d = {"nivel": "espera", "titulo": f"Espere uns {sai} min",
+                 "texto": f"Chuva no trajeto agora; deve sair por volta das {hhmm(sai)}."}
+        else:
+            d = {"nivel": "chuva", "titulo": "Vai pegar chuva",
+                 "texto": "Chuva no trajeto (" + ", ".join(rota.get("trechos") or []) + ") sem previsão de parar logo. "
+                          "Se sair, leve a capa e vá com calma."}
+    elif rota.get("chega_min") is not None:
+        c = rota["chega_min"]
+        if c <= DURACAO_VIAGEM:
+            d = {"nivel": "atencao", "titulo": "Chuva chegando",
+                 "texto": f"Deve chegar ao trajeto em ~{c} min ({rota.get('chega_trecho')}). "
+                          "Saindo agora, pode pegar chuva no caminho; esperar a chuva passar também é uma opção."}
+        else:
+            d = {"nivel": "ok", "titulo": "Saia logo",
+                 "texto": f"Trajeto seco, mas a chuva deve chegar em ~{c} min."}
+    elif st["estado"] == "chuva" and not rota:
+        d = {"nivel": "chuva", "titulo": "Chovendo agora",
+             "texto": "Chuva no aeroporto e radar indisponível. Confira as câmeras antes de sair."}
+    elif st["estado"] == "chuva":
+        d = {"nivel": "atencao", "titulo": "Chovendo no aeroporto",
+             "texto": "O radar não mostra chuva no trajeto, mas está chovendo na região. Confira as câmeras."}
+    elif st["estado"] == "molhada":
+        d = {"nivel": "atencao", "titulo": "Pode sair, com cuidado",
+             "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."}
+    else:
+        d = {"nivel": "ok", "titulo": "Pode sair", "texto": "Sem chuva no trajeto agora."}
+    if vento.get("alerta"):
+        raj = vento.get("rajada_kmh")
+        d["texto"] += f" Vento forte: {vento['kmh']} km/h" + (f", rajadas de {raj} km/h." if raj else ".")
+        if d["nivel"] == "ok":
+            d["nivel"] = "atencao"
+            d["titulo"] += ", atenção ao vento"
+    return d
 
 
 # ---------- avisos ----------
@@ -353,12 +432,18 @@ TAGS = {"chuva": ["cloud_with_rain"], "molhada": ["droplet"], "seco": ["sunny"]}
 
 
 def mensagem(st, resumo=False):
-    linhas = [st["detalhe"]]
+    linhas = []
+    if resumo and st.get("decisao"):
+        linhas.append(f"{st['decisao']['titulo']}: {st['decisao']['texto']}")
+    linhas.append(st["detalhe"])
     extra = []
     if st.get("temp") is not None:
         extra.append(f"{st['temp']}°C")
     if st.get("vis_alerta") and st.get("vis_txt"):
         extra.append(f"visibilidade {st['vis_txt']}" + (f" ({st['fenomeno']})" if st.get("fenomeno") else ""))
+    if (st.get("vento") or {}).get("alerta"):
+        v = st["vento"]
+        extra.append(f"vento {v['kmh']} km/h" + (f", rajadas {v['rajada_kmh']} km/h" if v.get("rajada_kmh") else ""))
     if extra:
         linhas.append(" · ".join(extra))
     if st.get("rota"):
@@ -399,6 +484,14 @@ def avisos(old, st):
           and not in_window(local, *SILENCIO)):
         ntfy("Chuva chegando ao trajeto", st["rota"]["tendencia"], ["motorway", "hourglass"], 3)
 
+    # 1b2) vento forte
+    if ((st.get("vento") or {}).get("alerta") and not ((old or {}).get("vento") or {}).get("alerta")
+            and not in_window(local, *SILENCIO)):
+        v = st["vento"]
+        ntfy("Vento forte em Brasília", f"Vento {v['kmh']} km/h do {v['de']}" +
+             (f", rajadas de {v['rajada_kmh']} km/h" if v.get("rajada_kmh") else "") +
+             ". Atenção na BR-040, principalmente de moto.", ["dash", "warning"], 4)
+
     # 1c) alertas oficiais novos
     avisados = list((old or {}).get("alertas_avisados") or [])
     for a in st.get("alertas") or []:
@@ -414,8 +507,9 @@ def avisos(old, st):
              "Confira as câmeras e o radar.", ["warning"], 3)
 
     # 2) resumo nos horários de saída
+    util = local.weekday() < 5  # resumo só de segunda a sexta
     for nome, ini, fim in RESUMOS:
-        if in_window(local, ini, fim) and enviados.get(nome) != hoje:
+        if util and in_window(local, ini, fim) and enviados.get(nome) != hoje:
             ok = ntfy(st["titulo"], mensagem(st, resumo=True), TAGS.get(st["estado"], []), 3)
             if ok or not os.environ.get("NTFY_TOPIC"):
                 enviados[nome] = hoje

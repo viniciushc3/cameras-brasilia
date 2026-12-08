@@ -68,7 +68,10 @@
     "estado": "perto",
     "texto": "Chuva a cerca de 2 km do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do sudoeste, a uns 20 km/h; não deve passar pelo trajeto na próxima hora e meia."
+    "tendencia": "Chuva vindo do sudoeste, a uns 20 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "chega_min": null,
+    "chega_trecho": null,
+    "sai_min": null
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
@@ -89,5 +92,18 @@
   "alertas_avisados": [
     "seed"
   ],
-  "dados_atrasados": false
+  "dados_atrasados": false,
+  "vento": {
+    "dir": "150",
+    "kmh": 9,
+    "rajada_kmh": null,
+    "de": "sudeste",
+    "alerta": false
+  },
+  "secagem": "normal",
+  "decisao": {
+    "nivel": "ok",
+    "titulo": "Pode sair",
+    "texto": "Sem chuva no trajeto agora."
+  }
 }

@@ -6,8 +6,11 @@ Página simples para ver se está chovendo em Brasília e se a pista deve estar 
 
 ## O que mostra
 
+- **Posso sair agora?** Resumo de tudo numa frase: pode sair, espere X min, chuva chegando, vai pegar chuva — com aviso de vento forte.
+
 - **Estado agora:** Sem chuva, Chuva por perto, Pista provavelmente molhada ou Chovendo agora.
-- **Temperatura e visibilidade**, com alerta de neblina ou visibilidade abaixo de 5 km.
+- **Temperatura, vento e visibilidade**, com alerta de rajadas a partir de 40 km/h e de neblina ou visibilidade abaixo de 5 km.
+- **Secagem da pista:** depois da chuva, considera a pista molhada por 2 h (sol e ar seco), 3 h ou 5 h (noite ou ar úmido).
 - **Próximas horas:** previsão oficial do aeroporto (TAF) para as próximas 12 horas, e a previsão da próxima viagem (volta 17h–19h30 ou ida 6h–8h30), com aviso de levar a capa.
 - **Alertas oficiais do INMET** (tempestade, chuvas intensas, vendaval, granizo) para o Distrito Federal e o Leste Goiano.
 - **Direção da chuva:** comparando o radar de agora com o de 30 min atrás, estima de onde a chuva vem, a velocidade e em quanto tempo chega ou sai do trajeto.
@@ -40,7 +43,8 @@ Você recebe:
 - **Chuva chegando ao trajeto**, com o tempo estimado.
 - **Alertas novos do INMET.**
 - **Aviso de chuva parou de atualizar** (se os dados do aeroporto ficarem 1 hora sem chegar ou com mais de 2 horas de atraso).
-- **Resumo** entre 6h30 e 7h30 e entre 17h e 18h.
+- **Vento forte** (rajadas a partir de 40 km/h).
+- **Resumo** entre 6h30 e 7h30 e entre 17h e 18h, de segunda a sexta, começando pela resposta "posso sair?".
 
 Para mudar os horários, edite `RESUMOS` e `SILENCIO` no começo de `scripts/update_status.py`.
 
