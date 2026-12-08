@@ -370,7 +370,7 @@ for(const el of cards()){
   el.appendChild(g);
 }
 if(window.Sortable){
-  Sortable.create(box,{handle:'.grip',draggable:'[data-id]',animation:180,ghostClass:'ghost',chosenClass:'chosen',delayOnTouchOnly:false,
+  Sortable.create(box,{handle:'.grip',draggable:'[data-id]',forceFallback:true,fallbackTolerance:3,fallbackOnBody:true,animation:180,ghostClass:'ghost',chosenClass:'chosen',delayOnTouchOnly:false,
     scroll:true,scrollSensitivity:90,scrollSpeed:14,onEnd:()=>{salvar();window.dispatchEvent(new Event('resize'))}});
 }
 document.getElementById('resetOrd').addEventListener('click',()=>{aplicar(padrao);try{localStorage.removeItem(KEY)}catch(e){};window.dispatchEvent(new Event('resize'))});
