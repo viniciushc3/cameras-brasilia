@@ -350,25 +350,27 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();wi
 {
 const box=document.getElementById('cards');
 const KEY='ordemCards';
-const padrao=[...box.children].map(e=>e.dataset.id);
-const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify([...box.children].map(e=>e.dataset.id)))}catch(e){}};
+const cards=()=>[...box.querySelectorAll(':scope>[data-id]')];
+const padrao=cards().map(e=>e.dataset.id);
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(cards().map(e=>e.dataset.id)))}catch(e){}};
 function aplicar(ordem){
   const ids=ordem.filter(id=>box.querySelector(':scope>[data-id="'+id+'"]'));
   for(const id of padrao)if(!ids.includes(id))ids.splice(padrao.indexOf(id),0,id);
   for(const id of ids)box.appendChild(box.querySelector(':scope>[data-id="'+id+'"]'));
 }
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(o))aplicar(o)}catch(e){}
-for(const el of box.children){
+for(const el of cards()){
   const g=document.createElement('button');g.type='button';g.className='grip';g.textContent='⠿';
   g.setAttribute('aria-label','Mover cartão '+(el.dataset.nome||'')+' (setas para cima e para baixo)');
   g.addEventListener('keydown',ev=>{
-    if(ev.key==='ArrowUp'&&el.previousElementSibling){box.insertBefore(el,el.previousElementSibling);ev.preventDefault();g.focus();salvar()}
-    if(ev.key==='ArrowDown'&&el.nextElementSibling){box.insertBefore(el.nextElementSibling,el);ev.preventDefault();g.focus();salvar()}
+    const l=cards(),i=l.indexOf(el);
+    if(ev.key==='ArrowUp'&&i>0){box.insertBefore(el,l[i-1]);ev.preventDefault();g.focus();salvar()}
+    if(ev.key==='ArrowDown'&&i<l.length-1){box.insertBefore(l[i+1],el);ev.preventDefault();g.focus();salvar()}
   });
   el.appendChild(g);
 }
 if(window.Sortable){
-  Sortable.create(box,{handle:'.grip',animation:180,ghostClass:'ghost',chosenClass:'chosen',delayOnTouchOnly:false,
+  Sortable.create(box,{handle:'.grip',draggable:'[data-id]',animation:180,ghostClass:'ghost',chosenClass:'chosen',delayOnTouchOnly:false,
     scroll:true,scrollSensitivity:90,scrollSpeed:14,onEnd:()=>{salvar();window.dispatchEvent(new Event('resize'))}});
 }
 document.getElementById('resetOrd').addEventListener('click',()=>{aplicar(padrao);try{localStorage.removeItem(KEY)}catch(e){};window.dispatchEvent(new Event('resize'))});
