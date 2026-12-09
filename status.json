@@ -1,54 +1,22 @@
 {
-  "estado": "molhada",
-  "titulo": "Chuva por perto",
-  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
-  "atualizado": "2026-12-08T18:00:00Z",
-  "temp": 27,
-  "vis_m": 9999,
+  "estado": "seco",
+  "titulo": "Sem chuva",
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-09T04:00:00Z",
+  "temp": 21,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
+  "vento": {
+    "dir": "300",
+    "kmh": 4,
+    "rajada_kmh": null,
+    "de": "noroeste",
+    "alerta": false
+  },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "04h",
-      "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
     {
       "h": "14h",
       "e": "seco"
@@ -56,54 +24,87 @@
     {
       "h": "15h",
       "e": "perto"
+    },
+    {
+      "h": "16h",
+      "e": "perto"
+    },
+    {
+      "h": "17h",
+      "e": "perto"
+    },
+    {
+      "h": "18h",
+      "e": "seco"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 15h e 18h (chance de 30%).",
-    "chuva": true
-  },
-  "metar": "METAR SBBR 081800Z 15005KT 090V250 9999 VCTS SCT040 FEW045CB BKN100 27/18 Q1018",
-  "resumos": {},
-  "rota": {
-    "estado": "perto",
-    "texto": "Chuva a cerca de 2 km do trajeto.",
-    "trechos": [],
-    "tendencia": "Chuva vindo do sudoeste, a uns 20 km/h; não deve passar pelo trajeto na próxima hora e meia.",
-    "chega_min": null,
-    "chega_trecho": null,
-    "sai_min": null
+    "texto": "Sem chuva prevista nas próximas 12 horas.",
+    "chuva": false
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
     "texto": "Trovoada possível entre 17h e 18h (chance de 30%). Leve a capa de chuva.",
     "chuva": true
   },
-  "alertas": [
-    {
-      "id": "seed",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-08T00:00:00-03:00",
-      "fim": "2026-12-08T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo."
-    }
-  ],
-  "alertas_avisados": [
-    "seed"
-  ],
   "dados_atrasados": false,
-  "vento": {
-    "dir": "150",
-    "kmh": 9,
-    "rajada_kmh": null,
-    "de": "sudeste",
-    "alerta": false
+  "rota": {
+    "estado": "seco",
+    "texto": "Sem chuva no radar ao longo do trajeto.",
+    "trechos": [],
+    "tendencia": null,
+    "chega_min": null,
+    "chega_trecho": null,
+    "sai_min": null
   },
-  "secagem": "normal",
   "decisao": {
     "nivel": "ok",
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
-  }
+  },
+  "metar": "METAR SBBR 090400Z 30002KT CAVOK 21/19 Q1019",
+  "alertas": [
+    {
+      "id": "56636",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-09T00:00:00-03:00",
+      "fim": "2026-12-09T23:59:00-03:00",
+      "quando": "até 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    }
+  ],
+  "alertas_avisados": [
+    "seed",
+    "56636"
+  ],
+  "resumos": {}
 }
