@@ -1,22 +1,62 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-09T17:00:00Z",
-  "temp": 29,
-  "vis_m": 9999,
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-10T07:00:00Z",
+  "temp": 20,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "050",
-    "kmh": 17,
+    "dir": "290",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "nordeste",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
+    {
+      "h": "17h",
+      "e": "perto"
+    },
+    {
+      "h": "18h",
+      "e": "chuva"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
     {
       "h": "03h",
       "e": "seco"
@@ -24,63 +64,23 @@
     {
       "h": "04h",
       "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 15h e 18h (chance de 40%).",
+    "texto": "Trovoada possível entre 16h e 18h (chance de 30%).",
     "chuva": true
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 18h (chance de 40%). Leve a capa de chuva.",
+    "texto": "Trovoada possível entre 17h e 18h (chance de 30%). Leve a capa de chuva.",
     "chuva": true
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "perto",
-    "texto": "Chuva a cerca de 6 km do trajeto.",
+    "estado": "seco",
+    "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do norte, a uns 24 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": null,
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
@@ -90,18 +90,8 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 091700Z 05009KT 9999 SCT040 FEW045TCU 29/17 Q1017",
-  "alertas": [
-    {
-      "id": "56636",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-09T00:00:00-03:00",
-      "fim": "2026-12-09T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    }
-  ],
+  "metar": "METAR SBBR 100700Z 29002KT CAVOK 20/19 Q1018",
+  "alertas": [],
   "alertas_avisados": [
     "seed",
     "56636"
