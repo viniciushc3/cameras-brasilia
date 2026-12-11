@@ -1,22 +1,58 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
-  "secagem": "lenta",
-  "atualizado": "2026-12-11T00:00:00Z",
-  "temp": 26,
-  "vis_m": 9999,
+  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
+  "secagem": "rápida",
+  "atualizado": "2026-12-11T15:00:00Z",
+  "temp": 30,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "190",
-    "kmh": 7,
+    "dir": "VRB",
+    "kmh": 13,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "chuva"
+    },
+    {
+      "h": "04h",
+      "e": "chuva"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
+    },
+    {
+      "h": "06h",
+      "e": "seco"
+    },
+    {
+      "h": "07h",
+      "e": "seco"
+    },
+    {
+      "h": "08h",
+      "e": "seco"
+    },
+    {
+      "h": "09h",
+      "e": "seco"
+    },
     {
       "h": "10h",
       "e": "seco"
@@ -28,57 +64,21 @@
     {
       "h": "12h",
       "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "seco"
-    },
-    {
-      "h": "16h",
-      "e": "seco"
-    },
-    {
-      "h": "17h",
-      "e": "seco"
-    },
-    {
-      "h": "18h",
-      "e": "seco"
-    },
-    {
-      "h": "19h",
-      "e": "seco"
-    },
-    {
-      "h": "20h",
-      "e": "seco"
-    },
-    {
-      "h": "21h",
-      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Sem chuva prevista nas próximas 12 horas.",
-    "chuva": false
+    "texto": "Trovoada em pancadas entre 15h e 20h.",
+    "chuva": true
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
-    "texto": "Sem chuva prevista.",
-    "chuva": false
+    "nome": "Volta (17h–19h30)",
+    "texto": "Trovoada em pancadas entre 17h e 19h. Leve a capa de chuva.",
+    "chuva": true
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "perto",
-    "texto": "Chuva a cerca de 10 km do trajeto.",
+    "estado": "seco",
+    "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
     "tendencia": null,
     "chega_min": null,
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 110000Z 19004KT 150V250 9999 FEW040 SCT100 26/18 Q1018",
+  "metar": "METAR SBBR 111500Z VRB07KT CAVOK 30/18 Q1018",
   "alertas": [],
   "alertas_avisados": [
     "seed",
