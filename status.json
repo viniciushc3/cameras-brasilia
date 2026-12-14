@@ -3,94 +3,94 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-14T04:00:00Z",
-  "temp": 24,
+  "atualizado": "2026-12-14T21:00:00Z",
+  "temp": 28,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "210",
-    "kmh": 7,
+    "dir": "090",
+    "kmh": 13,
     "rajada_kmh": null,
-    "de": "sudoeste",
+    "de": "leste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
+    {
+      "h": "07h",
+      "e": "seco"
+    },
+    {
+      "h": "08h",
+      "e": "seco"
+    },
+    {
+      "h": "09h",
+      "e": "seco"
+    },
+    {
+      "h": "10h",
+      "e": "seco"
+    },
+    {
+      "h": "11h",
+      "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "seco"
+    },
     {
       "h": "14h",
       "e": "seco"
     },
     {
       "h": "15h",
-      "e": "chuva"
+      "e": "seco"
     },
     {
       "h": "16h",
-      "e": "chuva"
+      "e": "seco"
     },
     {
       "h": "17h",
-      "e": "chuva"
+      "e": "seco"
     },
     {
       "h": "18h",
       "e": "seco"
-    },
-    {
-      "h": "19h",
-      "e": "seco"
-    },
-    {
-      "h": "20h",
-      "e": "seco"
-    },
-    {
-      "h": "21h",
-      "e": "seco"
-    },
-    {
-      "h": "22h",
-      "e": "seco"
-    },
-    {
-      "h": "23h",
-      "e": "seco"
-    },
-    {
-      "h": "00h",
-      "e": "seco"
-    },
-    {
-      "h": "01h",
-      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada em pancadas entre 03h e 06h.",
+    "texto": "Trovoada possível entre 21h e 00h (chance de 30%).",
     "chuva": true
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada em pancadas entre 17h e 19h. Leve a capa de chuva.",
-    "chuva": true
+    "texto": "Sem chuva prevista.",
+    "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
     "estado": "perto",
     "texto": "Chuva a cerca de 1 km do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do nordeste, a uns 21 km/h; deve chegar em ~30 min (EPIA, Núcleo Bandeirante / Guará).",
-    "chega_min": 30,
-    "chega_trecho": "EPIA, Núcleo Bandeirante / Guará",
+    "tendencia": "Chuva vindo do sudeste, a uns 16 km/h; deve chegar em ~5 min (Valparaíso (BR-040)).",
+    "chega_min": 5,
+    "chega_trecho": "Valparaíso (BR-040)",
     "sai_min": null
   },
   "decisao": {
     "nivel": "atencao",
     "titulo": "Chuva chegando",
-    "texto": "Deve chegar ao trajeto em ~30 min (EPIA, Núcleo Bandeirante / Guará). Saindo agora, pode pegar chuva no caminho; esperar a chuva passar também é uma opção."
+    "texto": "Deve chegar ao trajeto em ~5 min (Valparaíso (BR-040)). Saindo agora, pode pegar chuva no caminho; esperar a chuva passar também é uma opção."
   },
-  "metar": "METAR SBBR 140400Z 21004KT 9999 BKN040 BKN080 24/20 Q1017",
+  "metar": "METAR SBBR 142100Z 09007KT 9999 SCT030 FEW040TCU BKN100 28/19 Q1015",
   "alertas": [
     {
       "id": "56695",
@@ -129,6 +129,15 @@
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     },
     {
+      "id": "56707",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-15T00:00:00-03:00",
+      "fim": "2026-12-15T23:59:00-03:00",
+      "quando": "15/12 00h a 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    },
+    {
       "id": "56697",
       "evento": "Tempestade",
       "grau": "Perigo Potencial",
@@ -150,7 +159,8 @@
     "56689",
     "56683",
     "56680",
-    "56697"
+    "56697",
+    "56707"
   ],
   "resumos": {}
 }
