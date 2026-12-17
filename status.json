@@ -1,42 +1,22 @@
 {
-  "estado": "seco",
-  "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-17T13:00:00Z",
-  "temp": 28,
-  "vis_m": 10000,
+  "estado": "chuva",
+  "titulo": "Chovendo agora",
+  "detalhe": "Chuva moderada com trovoada. Pista molhada.",
+  "secagem": "normal",
+  "atualizado": "2026-12-17T18:00:00Z",
+  "temp": 24,
+  "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "210",
+    "dir": "320",
     "kmh": 6,
     "rajada_kmh": null,
-    "de": "sudoeste",
+    "de": "noroeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "23h",
-      "e": "seco"
-    },
-    {
-      "h": "00h",
-      "e": "seco"
-    },
-    {
-      "h": "01h",
-      "e": "seco"
-    },
-    {
-      "h": "02h",
-      "e": "seco"
-    },
-    {
-      "h": "03h",
-      "e": "seco"
-    },
     {
       "h": "04h",
       "e": "seco"
@@ -64,10 +44,30 @@
     {
       "h": "10h",
       "e": "seco"
+    },
+    {
+      "h": "11h",
+      "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "chuva"
+    },
+    {
+      "h": "13h",
+      "e": "chuva"
+    },
+    {
+      "h": "14h",
+      "e": "chuva"
+    },
+    {
+      "h": "15h",
+      "e": "chuva"
     }
   ],
   "previsao": {
-    "texto": "Trovoada em pancadas entre 14h e 20h.",
+    "texto": "Trovoada em pancadas entre 15h e 21h.",
     "chuva": true
   },
   "janela": {
@@ -77,20 +77,20 @@
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "seco",
-    "texto": "Sem chuva no radar ao longo do trajeto.",
+    "estado": "perto",
+    "texto": "Chuva a cerca de 2 km do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do sudeste, a uns 9 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": "Chuva quase parada.",
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
   },
   "decisao": {
-    "nivel": "ok",
-    "titulo": "Pode sair",
-    "texto": "Sem chuva no trajeto agora."
+    "nivel": "atencao",
+    "titulo": "Chovendo no aeroporto",
+    "texto": "O radar não mostra chuva no trajeto, mas está chovendo na região. Confira as câmeras."
   },
-  "metar": "METAR SBBR 171300Z 21003KT CAVOK 28/19 Q1018",
+  "metar": "METAR SBBR 171800Z 32003KT 280V020 9999 TS SCT020 FEW040CB 24/18 Q1015 RETS",
   "alertas": [
     {
       "id": "56741",
