@@ -3,44 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-17T00:00:00Z",
-  "temp": 21,
+  "atualizado": "2026-12-17T06:00:00Z",
+  "temp": 20,
   "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "270",
-    "kmh": 6,
+    "dir": "000",
+    "kmh": 0,
     "rajada_kmh": null,
-    "de": "oeste",
+    "de": "norte",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "10h",
-      "e": "perto"
-    },
-    {
-      "h": "11h",
-      "e": "perto"
-    },
-    {
-      "h": "12h",
-      "e": "chuva"
-    },
-    {
-      "h": "13h",
-      "e": "chuva"
-    },
-    {
-      "h": "14h",
-      "e": "chuva"
-    },
-    {
-      "h": "15h",
-      "e": "seco"
-    },
     {
       "h": "16h",
       "e": "seco"
@@ -64,68 +40,65 @@
     {
       "h": "21h",
       "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Sem chuva prevista nas próximas 12 horas.",
-    "chuva": false
+    "texto": "Trovoada em pancadas entre 14h e 20h.",
+    "chuva": true
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
-    "texto": "Sem chuva prevista.",
-    "chuva": false
+    "nome": "Volta (17h–19h30)",
+    "texto": "Trovoada em pancadas entre 17h e 19h. Leve a capa de chuva.",
+    "chuva": true
   },
   "dados_atrasados": false,
   "rota": {
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do sul, a uns 79 km/h; deve chegar em ~35 min (EPIA, Núcleo Bandeirante / Guará).",
-    "chega_min": 35,
-    "chega_trecho": "EPIA, Núcleo Bandeirante / Guará",
+    "tendencia": "Chuva vindo do oeste, a uns 14 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "chega_min": null,
+    "chega_trecho": null,
     "sai_min": null
   },
   "decisao": {
-    "nivel": "atencao",
-    "titulo": "Chuva chegando",
-    "texto": "Deve chegar ao trajeto em ~35 min (EPIA, Núcleo Bandeirante / Guará). Saindo agora, pode pegar chuva no caminho; esperar a chuva passar também é uma opção."
+    "nivel": "ok",
+    "titulo": "Pode sair",
+    "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 170000Z 27003KT 230V300 CAVOK 21/19 Q1018",
+  "metar": "METAR SBBR 170600Z 00000KT CAVOK 20/19 Q1016",
   "alertas": [
-    {
-      "id": "56726",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-16T00:00:00-03:00",
-      "fim": "2026-12-16T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56717",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-16T00:00:00-03:00",
-      "fim": "2026-12-16T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56727",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-16T08:53:00-03:00",
-      "fim": "2026-12-16T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
     {
       "id": "56730",
       "evento": "Tempestade",
       "grau": "Perigo Potencial",
       "ini": "2026-12-17T00:00:00-03:00",
       "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "17/12 00h a 23h59",
+      "quando": "até 23h59",
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     },
     {
@@ -134,7 +107,7 @@
       "grau": "Perigo Potencial",
       "ini": "2026-12-17T00:00:00-03:00",
       "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "17/12 00h a 23h59",
+      "quando": "até 23h59",
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h). Baixo risco de corte de energia elétrica, queda de galhos de árvores, alagamentos e de descargas elétricas."
     },
     {
@@ -143,7 +116,25 @@
       "grau": "Perigo Potencial",
       "ini": "2026-12-17T00:01:00-03:00",
       "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "17/12 00h01 a 23h59",
+      "quando": "até 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    },
+    {
+      "id": "56735",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-18T00:00:00-03:00",
+      "fim": "2026-12-18T23:59:00-03:00",
+      "quando": "18/12 00h a 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    },
+    {
+      "id": "56734",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-18T00:01:00-03:00",
+      "fim": "2026-12-18T23:59:00-03:00",
+      "quando": "18/12 00h01 a 23h59",
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     }
   ],
@@ -168,7 +159,9 @@
     "56726",
     "56727",
     "56730",
-    "56729"
+    "56729",
+    "56735",
+    "56734"
   ],
   "resumos": {}
 }
