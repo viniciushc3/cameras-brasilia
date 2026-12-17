@@ -1,50 +1,22 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
-  "secagem": "lenta",
-  "atualizado": "2026-12-17T06:00:00Z",
-  "temp": 20,
+  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
+  "secagem": "rápida",
+  "atualizado": "2026-12-17T13:00:00Z",
+  "temp": 28,
   "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "000",
-    "kmh": 0,
+    "dir": "210",
+    "kmh": 6,
     "rajada_kmh": null,
-    "de": "norte",
+    "de": "sudoeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "16h",
-      "e": "seco"
-    },
-    {
-      "h": "17h",
-      "e": "seco"
-    },
-    {
-      "h": "18h",
-      "e": "seco"
-    },
-    {
-      "h": "19h",
-      "e": "seco"
-    },
-    {
-      "h": "20h",
-      "e": "seco"
-    },
-    {
-      "h": "21h",
-      "e": "seco"
-    },
-    {
-      "h": "22h",
-      "e": "seco"
-    },
     {
       "h": "23h",
       "e": "seco"
@@ -64,6 +36,34 @@
     {
       "h": "03h",
       "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
+    },
+    {
+      "h": "06h",
+      "e": "seco"
+    },
+    {
+      "h": "07h",
+      "e": "seco"
+    },
+    {
+      "h": "08h",
+      "e": "seco"
+    },
+    {
+      "h": "09h",
+      "e": "seco"
+    },
+    {
+      "h": "10h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -80,7 +80,7 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do oeste, a uns 14 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": "Chuva vindo do sudeste, a uns 9 km/h; não deve passar pelo trajeto na próxima hora e meia.",
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
@@ -90,8 +90,17 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 170600Z 00000KT CAVOK 20/19 Q1016",
+  "metar": "METAR SBBR 171300Z 21003KT CAVOK 28/19 Q1018",
   "alertas": [
+    {
+      "id": "56741",
+      "evento": "Tempestade",
+      "grau": "Perigo",
+      "ini": "2026-12-18T00:00:00-03:00",
+      "fim": "2026-12-18T23:59:00-03:00",
+      "quando": "18/12 00h a 23h59",
+      "descricao": "Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos."
+    },
     {
       "id": "56730",
       "evento": "Tempestade",
@@ -120,6 +129,15 @@
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     },
     {
+      "id": "56748",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2026-12-18T00:00:00-03:00",
+      "fim": "2026-12-18T23:59:00-03:00",
+      "quando": "18/12 00h a 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    },
+    {
       "id": "56735",
       "evento": "Tempestade",
       "grau": "Perigo Potencial",
@@ -129,7 +147,7 @@
       "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
     },
     {
-      "id": "56734",
+      "id": "56745",
       "evento": "Tempestade",
       "grau": "Perigo Potencial",
       "ini": "2026-12-18T00:01:00-03:00",
@@ -161,7 +179,10 @@
     "56730",
     "56729",
     "56735",
-    "56734"
+    "56734",
+    "56741",
+    "56748",
+    "56745"
   ],
   "resumos": {}
 }
