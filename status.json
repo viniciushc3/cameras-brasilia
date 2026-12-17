@@ -1,46 +1,22 @@
 {
-  "estado": "molhada",
-  "titulo": "Pista provavelmente molhada",
-  "detalhe": "Choveu por volta das 14:00. Pode haver água na pista. Secagem lenta (ar úmido): a pista pode continuar molhada por horas.",
+  "estado": "seco",
+  "titulo": "Sem chuva",
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-16T18:00:00Z",
+  "atualizado": "2026-12-17T00:00:00Z",
   "temp": 21,
-  "vis_m": 9999,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "210",
-    "kmh": 7,
+    "dir": "270",
+    "kmh": 6,
     "rajada_kmh": null,
-    "de": "sudoeste",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "04h",
-      "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
     {
       "h": "10h",
       "e": "perto"
@@ -64,35 +40,57 @@
     {
       "h": "15h",
       "e": "seco"
+    },
+    {
+      "h": "16h",
+      "e": "seco"
+    },
+    {
+      "h": "17h",
+      "e": "seco"
+    },
+    {
+      "h": "18h",
+      "e": "seco"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada em pancadas entre 15h e 20h.",
-    "chuva": true
+    "texto": "Sem chuva prevista nas próximas 12 horas.",
+    "chuva": false
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada em pancadas entre 17h e 19h. Leve a capa de chuva.",
-    "chuva": true
+    "nome": "Ida amanhã (06h–08h30)",
+    "texto": "Sem chuva prevista.",
+    "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "chuva",
-    "texto": "Chuva no trajeto: Valparaíso (BR-040).",
-    "trechos": [
-      "Valparaíso (BR-040)"
-    ],
-    "tendencia": "Chuva vindo do leste, a uns 27 km/h; deve sair do trajeto em ~100 min.",
-    "chega_min": null,
-    "chega_trecho": null,
-    "sai_min": 100
+    "estado": "seco",
+    "texto": "Sem chuva no radar ao longo do trajeto.",
+    "trechos": [],
+    "tendencia": "Chuva vindo do sul, a uns 79 km/h; deve chegar em ~35 min (EPIA, Núcleo Bandeirante / Guará).",
+    "chega_min": 35,
+    "chega_trecho": "EPIA, Núcleo Bandeirante / Guará",
+    "sai_min": null
   },
   "decisao": {
-    "nivel": "chuva",
-    "titulo": "Vai pegar chuva",
-    "texto": "Chuva no trajeto (Valparaíso (BR-040)) sem previsão de parar logo. Se sair, leve a capa e vá com calma."
+    "nivel": "atencao",
+    "titulo": "Chuva chegando",
+    "texto": "Deve chegar ao trajeto em ~35 min (EPIA, Núcleo Bandeirante / Guará). Saindo agora, pode pegar chuva no caminho; esperar a chuva passar também é uma opção."
   },
-  "metar": "METAR SBBR 161800Z 21004KT 9999 FEW020 FEW030TCU BKN100 21/19 Q1017 RETSRA",
+  "metar": "METAR SBBR 170000Z 27003KT 230V300 CAVOK 21/19 Q1018",
   "alertas": [
     {
       "id": "56726",
