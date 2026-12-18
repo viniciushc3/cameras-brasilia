@@ -3,32 +3,20 @@
   "titulo": "Pista provavelmente molhada",
   "detalhe": "Choveu por volta das 18:00. Pode haver água na pista. Secagem lenta (noite): a pista pode continuar molhada por horas.",
   "secagem": "lenta",
-  "atualizado": "2026-12-17T22:00:00Z",
-  "temp": 24,
+  "atualizado": "2026-12-18T01:00:00Z",
+  "temp": 22,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "200",
-    "kmh": 9,
+    "dir": "270",
+    "kmh": 6,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
     {
       "h": "11h",
       "e": "seco"
@@ -64,10 +52,22 @@
     {
       "h": "19h",
       "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 21h e 23h (chance de 30%).",
+    "texto": "Trovoada possível entre 22h e 23h (chance de 30%).",
     "chuva": true
   },
   "janela": {
@@ -80,82 +80,18 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do nordeste, a uns 52 km/h; não deve passar pelo trajeto na próxima hora e meia.",
-    "chega_min": null,
-    "chega_trecho": null,
+    "tendencia": "Chuva vindo do sudeste, a uns 32 km/h; deve chegar em ~50 min (Valparaíso (BR-040)).",
+    "chega_min": 50,
+    "chega_trecho": "Valparaíso (BR-040)",
     "sai_min": null
   },
   "decisao": {
-    "nivel": "atencao",
-    "titulo": "Pode sair, com cuidado",
-    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
+    "nivel": "ok",
+    "titulo": "Saia logo",
+    "texto": "Trajeto seco, mas a chuva deve chegar em ~50 min."
   },
-  "metar": "METAR SBBR 172200Z 20005KT 9999 FEW040 SCT100 24/19 Q1016 RETS",
-  "alertas": [
-    {
-      "id": "56741",
-      "evento": "Tempestade",
-      "grau": "Perigo",
-      "ini": "2026-12-18T00:00:00-03:00",
-      "fim": "2026-12-18T23:59:00-03:00",
-      "quando": "18/12 00h a 23h59",
-      "descricao": "Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, estragos em plantações,  queda de árvores e de alagamentos."
-    },
-    {
-      "id": "56730",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-17T00:00:00-03:00",
-      "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56719",
-      "evento": "Chuvas Intensas",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-17T00:00:00-03:00",
-      "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h). Baixo risco de corte de energia elétrica, queda de galhos de árvores, alagamentos e de descargas elétricas."
-    },
-    {
-      "id": "56729",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-17T00:01:00-03:00",
-      "fim": "2026-12-17T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56748",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-18T00:00:00-03:00",
-      "fim": "2026-12-18T23:59:00-03:00",
-      "quando": "18/12 00h a 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56735",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-18T00:00:00-03:00",
-      "fim": "2026-12-18T23:59:00-03:00",
-      "quando": "18/12 00h a 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56745",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-18T00:01:00-03:00",
-      "fim": "2026-12-18T23:59:00-03:00",
-      "quando": "18/12 00h01 a 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    }
-  ],
+  "metar": "METAR SBBR 180100Z 27003KT 220V300 9999 FEW040 SCT066 22/18 Q1019",
+  "alertas": null,
   "alertas_avisados": [
     "seed",
     "56636",
