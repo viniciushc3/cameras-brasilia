@@ -1,34 +1,22 @@
 {
-  "estado": "molhada",
-  "titulo": "Chuva por perto",
-  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
-  "secagem": "normal",
-  "atualizado": "2026-12-18T19:00:00Z",
-  "temp": 21,
+  "estado": "seco",
+  "titulo": "Sem chuva",
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-18T22:00:00Z",
+  "temp": 22,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "190",
+    "dir": "VRB",
     "kmh": 4,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
     {
       "h": "08h",
       "e": "seco"
@@ -64,16 +52,28 @@
     {
       "h": "16h",
       "e": "perto"
+    },
+    {
+      "h": "17h",
+      "e": "seco"
+    },
+    {
+      "h": "18h",
+      "e": "seco"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 16h e 18h (chance de 30%).",
-    "chuva": true
+    "texto": "Sem chuva prevista nas próximas 12 horas.",
+    "chuva": false
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 18h (chance de 30%). Leve a capa de chuva.",
-    "chuva": true
+    "nome": "Ida amanhã (06h–08h30)",
+    "texto": "Sem chuva prevista.",
+    "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
@@ -86,11 +86,11 @@
     "sai_min": null
   },
   "decisao": {
-    "nivel": "atencao",
-    "titulo": "Pode sair, com cuidado",
-    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
+    "nivel": "ok",
+    "titulo": "Pode sair",
+    "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 181900Z 19002KT 9999 VCTS FEW030 FEW040CB BKN100 21/16 Q1017",
+  "metar": "METAR SBBR 182200Z VRB02KT 9999 FEW040 SCT100 22/16 Q1016",
   "alertas": [
     {
       "id": "56753",
