@@ -1,42 +1,22 @@
 {
-  "estado": "seco",
-  "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 3 horas. Pista deve estar seca.",
+  "estado": "molhada",
+  "titulo": "Chuva por perto",
+  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
   "secagem": "normal",
-  "atualizado": "2026-12-18T14:00:00Z",
-  "temp": 25,
+  "atualizado": "2026-12-18T19:00:00Z",
+  "temp": 21,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "050",
-    "kmh": 7,
+    "dir": "190",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "nordeste",
+    "de": "sul",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "00h",
-      "e": "seco"
-    },
-    {
-      "h": "01h",
-      "e": "seco"
-    },
-    {
-      "h": "02h",
-      "e": "seco"
-    },
-    {
-      "h": "03h",
-      "e": "seco"
-    },
-    {
-      "h": "04h",
-      "e": "seco"
-    },
     {
       "h": "05h",
       "e": "seco"
@@ -64,10 +44,30 @@
     {
       "h": "11h",
       "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "perto"
+    },
+    {
+      "h": "14h",
+      "e": "perto"
+    },
+    {
+      "h": "15h",
+      "e": "perto"
+    },
+    {
+      "h": "16h",
+      "e": "perto"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 12h e 18h (chance de 30%).",
+    "texto": "Trovoada possível entre 16h e 18h (chance de 30%).",
     "chuva": true
   },
   "janela": {
@@ -80,17 +80,17 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do norte, a uns 14 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": null,
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
   },
   "decisao": {
-    "nivel": "ok",
-    "titulo": "Pode sair",
-    "texto": "Sem chuva no trajeto agora."
+    "nivel": "atencao",
+    "titulo": "Pode sair, com cuidado",
+    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
   },
-  "metar": "METAR SBBR 181400Z 05004KT 350V120 9999 FEW035 FEW040TCU SCT100 25/19 Q1020",
+  "metar": "METAR SBBR 181900Z 19002KT 9999 VCTS FEW030 FEW040CB BKN100 21/16 Q1017",
   "alertas": [
     {
       "id": "56753",
