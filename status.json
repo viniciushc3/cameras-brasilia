@@ -3,36 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
   "secagem": "rápida",
-  "atualizado": "2026-12-19T13:00:00Z",
-  "temp": 26,
-  "vis_m": 10000,
+  "atualizado": "2026-12-19T17:00:00Z",
+  "temp": 30,
+  "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "110",
-    "kmh": 6,
+    "dir": "040",
+    "kmh": 7,
     "rajada_kmh": null,
-    "de": "leste",
+    "de": "nordeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "23h",
-      "e": "seco"
-    },
-    {
-      "h": "00h",
-      "e": "seco"
-    },
-    {
-      "h": "01h",
-      "e": "seco"
-    },
-    {
-      "h": "02h",
-      "e": "seco"
-    },
     {
       "h": "03h",
       "e": "seco"
@@ -64,15 +48,31 @@
     {
       "h": "10h",
       "e": "seco"
+    },
+    {
+      "h": "11h",
+      "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "seco"
+    },
+    {
+      "h": "14h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 15h e 18h (chance de 30%).",
+    "texto": "Trovoada possível entre 15h e 21h (chance de 30%).",
     "chuva": true
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 18h (chance de 30%). Leve a capa de chuva.",
+    "texto": "Trovoada possível entre 17h e 19h (chance de 30%). Leve a capa de chuva.",
     "chuva": true
   },
   "dados_atrasados": false,
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 191300Z 11003KT 040V190 CAVOK 26/17 Q1020",
+  "metar": "METAR SBBR 191700Z 04004KT 010V070 9999 FEW030 30/16 Q1018",
   "alertas": [
     {
       "id": "56768",
