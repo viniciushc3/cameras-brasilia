@@ -1,38 +1,22 @@
 {
-  "estado": "seco",
-  "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-19T17:00:00Z",
+  "estado": "molhada",
+  "titulo": "Chuva por perto",
+  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-19T21:00:00Z",
   "temp": 30,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "040",
+    "dir": "080",
     "kmh": 7,
     "rajada_kmh": null,
-    "de": "nordeste",
+    "de": "leste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "03h",
-      "e": "seco"
-    },
-    {
-      "h": "04h",
-      "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
     {
       "h": "07h",
       "e": "seco"
@@ -64,16 +48,32 @@
     {
       "h": "14h",
       "e": "seco"
+    },
+    {
+      "h": "15h",
+      "e": "seco"
+    },
+    {
+      "h": "16h",
+      "e": "seco"
+    },
+    {
+      "h": "17h",
+      "e": "seco"
+    },
+    {
+      "h": "18h",
+      "e": "perto"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 15h e 21h (chance de 30%).",
-    "chuva": true
+    "texto": "Sem chuva prevista nas próximas 12 horas.",
+    "chuva": false
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 19h (chance de 30%). Leve a capa de chuva.",
-    "chuva": true
+    "texto": "Sem chuva prevista.",
+    "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
@@ -86,11 +86,11 @@
     "sai_min": null
   },
   "decisao": {
-    "nivel": "ok",
-    "titulo": "Pode sair",
-    "texto": "Sem chuva no trajeto agora."
+    "nivel": "atencao",
+    "titulo": "Pode sair, com cuidado",
+    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
   },
-  "metar": "METAR SBBR 191700Z 04004KT 010V070 9999 FEW030 30/16 Q1018",
+  "metar": "METAR SBBR 192100Z 08004KT 9999 VCTS FEW045 FEW050CB SCT090 30/16 Q1017",
   "alertas": [
     {
       "id": "56768",
