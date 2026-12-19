@@ -1,30 +1,22 @@
 {
-  "estado": "molhada",
-  "titulo": "Chuva por perto",
-  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
+  "estado": "seco",
+  "titulo": "Sem chuva",
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-19T21:00:00Z",
-  "temp": 30,
+  "atualizado": "2026-12-19T23:00:00Z",
+  "temp": 24,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "080",
-    "kmh": 7,
+    "dir": "VRB",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "leste",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
     {
       "h": "09h",
       "e": "seco"
@@ -64,6 +56,14 @@
     {
       "h": "18h",
       "e": "perto"
+    },
+    {
+      "h": "19h",
+      "e": "perto"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,7 +71,7 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
+    "nome": "Ida amanhã (06h–08h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
@@ -86,11 +86,11 @@
     "sai_min": null
   },
   "decisao": {
-    "nivel": "atencao",
-    "titulo": "Pode sair, com cuidado",
-    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
+    "nivel": "ok",
+    "titulo": "Pode sair",
+    "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 192100Z 08004KT 9999 VCTS FEW045 FEW050CB SCT090 30/16 Q1017",
+  "metar": "METAR SBBR 192300Z VRB02KT 9999 FEW045 BKN100 24/18 Q1019",
   "alertas": [
     {
       "id": "56768",
