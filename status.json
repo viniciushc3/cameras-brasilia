@@ -1,34 +1,22 @@
 {
-  "estado": "chuva",
-  "titulo": "Chovendo agora",
-  "detalhe": "Chuva fraca com trovoada. Pista molhada.",
-  "secagem": "normal",
-  "atualizado": "2026-12-20T19:10:00Z",
-  "temp": 22,
-  "vis_m": 5000,
-  "vis_txt": "5 km",
+  "estado": "molhada",
+  "titulo": "Chuva por perto",
+  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-20T22:00:00Z",
+  "temp": 24,
+  "vis_m": 9999,
+  "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "280",
+    "dir": "220",
     "kmh": 11,
     "rajada_kmh": null,
-    "de": "oeste",
+    "de": "sudoeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
     {
       "h": "08h",
       "e": "seco"
@@ -64,15 +52,27 @@
     {
       "h": "16h",
       "e": "chuva"
+    },
+    {
+      "h": "17h",
+      "e": "chuva"
+    },
+    {
+      "h": "18h",
+      "e": "perto"
+    },
+    {
+      "h": "19h",
+      "e": "perto"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 16h e 19h (chance de 40%).",
+    "texto": "Trovoada prevista entre 21h e 21h.",
     "chuva": true
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 19h (chance de 40%). Leve a capa de chuva.",
+    "nome": "Ida amanhã (06h–08h30)",
+    "texto": "Trovoada prevista entre 06h e 08h. Leve a capa de chuva.",
     "chuva": true
   },
   "dados_atrasados": false,
@@ -87,10 +87,10 @@
   },
   "decisao": {
     "nivel": "atencao",
-    "titulo": "Chovendo no aeroporto",
-    "texto": "O radar não mostra chuva no trajeto, mas está chovendo na região. Confira as câmeras."
+    "titulo": "Pode sair, com cuidado",
+    "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
   },
-  "metar": "SPECI SBBR 201910Z 28006KT 5000 -TSRA BKN040 FEW045CB BKN100 22/18 Q1018 RERA",
+  "metar": "METAR SBBR 202200Z 22006KT 9999 VCTS SCT040 FEW045CB SCT100 24/19 Q1019",
   "alertas": [
     {
       "id": "56777",
