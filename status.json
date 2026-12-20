@@ -1,38 +1,22 @@
 {
-  "estado": "seco",
-  "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-20T15:00:00Z",
-  "temp": 30,
-  "vis_m": 9999,
-  "vis_txt": "10 km ou mais",
+  "estado": "chuva",
+  "titulo": "Chovendo agora",
+  "detalhe": "Chuva fraca com trovoada. Pista molhada.",
+  "secagem": "normal",
+  "atualizado": "2026-12-20T19:10:00Z",
+  "temp": 22,
+  "vis_m": 5000,
+  "vis_txt": "5 km",
   "vis_alerta": false,
   "vento": {
-    "dir": "110",
-    "kmh": 20,
+    "dir": "280",
+    "kmh": 11,
     "rajada_kmh": null,
-    "de": "leste",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "01h",
-      "e": "seco"
-    },
-    {
-      "h": "02h",
-      "e": "seco"
-    },
-    {
-      "h": "03h",
-      "e": "seco"
-    },
-    {
-      "h": "04h",
-      "e": "seco"
-    },
     {
       "h": "05h",
       "e": "seco"
@@ -64,6 +48,22 @@
     {
       "h": "12h",
       "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "seco"
+    },
+    {
+      "h": "14h",
+      "e": "seco"
+    },
+    {
+      "h": "15h",
+      "e": "chuva"
+    },
+    {
+      "h": "16h",
+      "e": "chuva"
     }
   ],
   "previsao": {
@@ -86,11 +86,11 @@
     "sai_min": null
   },
   "decisao": {
-    "nivel": "ok",
-    "titulo": "Pode sair",
-    "texto": "Sem chuva no trajeto agora."
+    "nivel": "atencao",
+    "titulo": "Chovendo no aeroporto",
+    "texto": "O radar não mostra chuva no trajeto, mas está chovendo na região. Confira as câmeras."
   },
-  "metar": "METAR SBBR 201500Z 11011KT 080V140 9999 SCT045 30/19 Q1021",
+  "metar": "SPECI SBBR 201910Z 28006KT 5000 -TSRA BKN040 FEW045CB BKN100 22/18 Q1018 RERA",
   "alertas": [
     {
       "id": "56777",
