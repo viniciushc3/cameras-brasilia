@@ -3,40 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-19T23:00:00Z",
-  "temp": 24,
-  "vis_m": 9999,
+  "atualizado": "2026-12-20T04:00:00Z",
+  "temp": 23,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "VRB",
-    "kmh": 4,
+    "dir": "180",
+    "kmh": 6,
     "rajada_kmh": null,
-    "de": "variável",
+    "de": "sul",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
     {
       "h": "14h",
       "e": "seco"
@@ -64,6 +44,26 @@
     {
       "h": "20h",
       "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,7 +71,7 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
+    "nome": "Volta (17h–19h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
@@ -90,54 +90,8 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 192300Z VRB02KT 9999 FEW045 BKN100 24/18 Q1019",
-  "alertas": [
-    {
-      "id": "56768",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-19T00:00:00-03:00",
-      "fim": "2026-12-19T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56763",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-19T00:00:00-03:00",
-      "fim": "2026-12-19T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56770",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-19T08:35:00-03:00",
-      "fim": "2026-12-19T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56771",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-19T08:40:00-03:00",
-      "fim": "2026-12-19T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    },
-    {
-      "id": "56773",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-20T00:00:00-03:00",
-      "fim": "2026-12-20T23:59:00-03:00",
-      "quando": "20/12 00h a 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    }
-  ],
+  "metar": "METAR SBBR 200400Z 18003KT 140V210 CAVOK 23/18 Q1019",
+  "alertas": null,
   "alertas_avisados": [
     "seed",
     "56636",
