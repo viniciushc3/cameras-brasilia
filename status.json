@@ -1,42 +1,22 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 3 horas. Pista deve estar seca.",
-  "secagem": "normal",
-  "atualizado": "2026-12-20T10:00:00Z",
-  "temp": 23,
-  "vis_m": 10000,
+  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
+  "secagem": "rápida",
+  "atualizado": "2026-12-20T15:00:00Z",
+  "temp": 30,
+  "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "VRB",
-    "kmh": 4,
+    "dir": "110",
+    "kmh": 20,
     "rajada_kmh": null,
-    "de": "variável",
+    "de": "leste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "20h",
-      "e": "seco"
-    },
-    {
-      "h": "21h",
-      "e": "seco"
-    },
-    {
-      "h": "22h",
-      "e": "seco"
-    },
-    {
-      "h": "23h",
-      "e": "seco"
-    },
-    {
-      "h": "00h",
-      "e": "seco"
-    },
     {
       "h": "01h",
       "e": "seco"
@@ -64,15 +44,35 @@
     {
       "h": "07h",
       "e": "seco"
+    },
+    {
+      "h": "08h",
+      "e": "seco"
+    },
+    {
+      "h": "09h",
+      "e": "seco"
+    },
+    {
+      "h": "10h",
+      "e": "seco"
+    },
+    {
+      "h": "11h",
+      "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada possível entre 17h e 19h (chance de 30%).",
+    "texto": "Trovoada possível entre 16h e 19h (chance de 40%).",
     "chuva": true
   },
   "janela": {
     "nome": "Volta (17h–19h30)",
-    "texto": "Trovoada possível entre 17h e 19h (chance de 30%). Leve a capa de chuva.",
+    "texto": "Trovoada possível entre 17h e 19h (chance de 40%). Leve a capa de chuva.",
     "chuva": true
   },
   "dados_atrasados": false,
@@ -90,10 +90,10 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 201000Z VRB02KT CAVOK 23/18 Q1021",
+  "metar": "METAR SBBR 201500Z 11011KT 080V140 9999 SCT045 30/19 Q1021",
   "alertas": [
     {
-      "id": "56773",
+      "id": "56777",
       "evento": "Tempestade",
       "grau": "Perigo Potencial",
       "ini": "2026-12-20T00:00:00-03:00",
@@ -138,7 +138,8 @@
     "56768",
     "56770",
     "56771",
-    "56773"
+    "56773",
+    "56777"
   ],
   "resumos": {}
 }
