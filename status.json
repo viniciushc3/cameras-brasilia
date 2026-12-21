@@ -1,50 +1,22 @@
 {
   "estado": "molhada",
   "titulo": "Pista provavelmente molhada",
-  "detalhe": "Choveu por volta das 17:00. Pode haver água na pista. Secagem lenta (noite): a pista pode continuar molhada por horas.",
+  "detalhe": "Choveu por volta das 00:00. Pode haver água na pista. Secagem lenta (noite): a pista pode continuar molhada por horas.",
   "secagem": "lenta",
-  "atualizado": "2026-12-21T01:00:00Z",
-  "temp": 23,
-  "vis_m": 10000,
+  "atualizado": "2026-12-21T08:00:00Z",
+  "temp": 19,
+  "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "VRB",
-    "kmh": 4,
+    "dir": "280",
+    "kmh": 7,
     "rajada_kmh": null,
-    "de": "variável",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "chuva"
-    },
-    {
-      "h": "16h",
-      "e": "chuva"
-    },
-    {
-      "h": "17h",
-      "e": "chuva"
-    },
     {
       "h": "18h",
       "e": "perto"
@@ -64,16 +36,44 @@
     {
       "h": "22h",
       "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "chuva"
+    },
+    {
+      "h": "00h",
+      "e": "chuva"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada prevista entre 22h e 21h.",
-    "chuva": true
+    "texto": "Sem chuva prevista nas próximas 12 horas.",
+    "chuva": false
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
-    "texto": "Trovoada prevista entre 06h e 08h. Leve a capa de chuva.",
-    "chuva": true
+    "nome": "Volta (17h–19h30)",
+    "texto": "Sem chuva prevista.",
+    "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
@@ -90,8 +90,8 @@
     "titulo": "Pode sair, com cuidado",
     "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
   },
-  "metar": "METAR SBBR 210100Z VRB02KT CAVOK 23/19 Q1021",
-  "alertas": null,
+  "metar": "METAR SBBR 210800Z 28004KT 9999 FEW020 SCT100 19/18 Q1021",
+  "alertas": [],
   "alertas_avisados": [
     "seed",
     "56636",
