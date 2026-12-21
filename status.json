@@ -1,34 +1,22 @@
 {
   "estado": "molhada",
-  "titulo": "Chuva por perto",
-  "detalhe": "Pancadas nas proximidades. Pista pode estar molhada.",
+  "titulo": "Pista provavelmente molhada",
+  "detalhe": "Choveu por volta das 17:00. Pode haver água na pista. Secagem lenta (noite): a pista pode continuar molhada por horas.",
   "secagem": "lenta",
-  "atualizado": "2026-12-20T22:00:00Z",
-  "temp": 24,
-  "vis_m": 9999,
+  "atualizado": "2026-12-21T01:00:00Z",
+  "temp": 23,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "220",
-    "kmh": 11,
+    "dir": "VRB",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "sudoeste",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
     {
       "h": "11h",
       "e": "seco"
@@ -64,10 +52,22 @@
     {
       "h": "19h",
       "e": "perto"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Trovoada prevista entre 21h e 21h.",
+    "texto": "Trovoada prevista entre 22h e 21h.",
     "chuva": true
   },
   "janela": {
@@ -90,18 +90,8 @@
     "titulo": "Pode sair, com cuidado",
     "texto": "Sem chuva no trajeto agora, mas a pista pode estar molhada."
   },
-  "metar": "METAR SBBR 202200Z 22006KT 9999 VCTS SCT040 FEW045CB SCT100 24/19 Q1019",
-  "alertas": [
-    {
-      "id": "56777",
-      "evento": "Tempestade",
-      "grau": "Perigo Potencial",
-      "ini": "2026-12-20T00:00:00-03:00",
-      "fim": "2026-12-20T23:59:00-03:00",
-      "quando": "até 23h59",
-      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
-    }
-  ],
+  "metar": "METAR SBBR 210100Z VRB02KT CAVOK 23/19 Q1021",
+  "alertas": null,
   "alertas_avisados": [
     "seed",
     "56636",
