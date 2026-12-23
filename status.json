@@ -3,44 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-23T01:00:00Z",
-  "temp": 26,
+  "atualizado": "2026-12-23T07:00:00Z",
+  "temp": 21,
   "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "200",
-    "kmh": 7,
+    "dir": "VRB",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "seco"
-    },
-    {
-      "h": "16h",
-      "e": "seco"
-    },
     {
       "h": "17h",
       "e": "seco"
@@ -64,6 +40,30 @@
     {
       "h": "22h",
       "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,7 +71,7 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
+    "nome": "Volta (17h–19h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 230100Z 20004KT CAVOK 26/17 Q1020",
+  "metar": "METAR SBBR 230700Z VRB02KT CAVOK 21/17 Q1018",
   "alertas": [],
   "alertas_avisados": [
     "seed",
