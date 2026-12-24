@@ -3,44 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
   "secagem": "rápida",
-  "atualizado": "2026-12-24T14:00:00Z",
+  "atualizado": "2026-12-24T20:00:00Z",
   "temp": 30,
   "vis_m": 9999,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "080",
-    "kmh": 17,
+    "dir": "270",
+    "kmh": 13,
     "rajada_kmh": null,
-    "de": "leste",
+    "de": "oeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "00h",
-      "e": "seco"
-    },
-    {
-      "h": "01h",
-      "e": "seco"
-    },
-    {
-      "h": "02h",
-      "e": "seco"
-    },
-    {
-      "h": "03h",
-      "e": "seco"
-    },
-    {
-      "h": "04h",
-      "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
     {
       "h": "06h",
       "e": "seco"
@@ -64,6 +40,30 @@
     {
       "h": "11h",
       "e": "seco"
+    },
+    {
+      "h": "12h",
+      "e": "seco"
+    },
+    {
+      "h": "13h",
+      "e": "seco"
+    },
+    {
+      "h": "14h",
+      "e": "seco"
+    },
+    {
+      "h": "15h",
+      "e": "seco"
+    },
+    {
+      "h": "16h",
+      "e": "seco"
+    },
+    {
+      "h": "17h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -80,7 +80,7 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": null,
+    "tendencia": "Chuva vindo do leste, a uns 24 km/h; não deve passar pelo trajeto na próxima hora e meia.",
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 241400Z 08009KT 030V100 9999 FEW040 30/17 Q1020",
+  "metar": "METAR SBBR 242000Z 27007KT 210V300 9999 FEW030 FEW040TCU SCT080 30/19 Q1017",
   "alertas": [],
   "alertas_avisados": [
     "seed",
@@ -134,6 +134,6 @@
     "56792"
   ],
   "resumos": {
-    "tarde": "2026-12-23"
+    "tarde": "2026-12-24"
   }
 }
