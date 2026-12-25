@@ -3,48 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-25T00:00:00Z",
-  "temp": 25,
+  "atualizado": "2026-12-25T07:00:00Z",
+  "temp": 20,
   "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "330",
-    "kmh": 4,
+    "dir": "000",
+    "kmh": 0,
     "rajada_kmh": null,
-    "de": "noroeste",
+    "de": "norte",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "10h",
-      "e": "seco"
-    },
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "seco"
-    },
-    {
-      "h": "16h",
-      "e": "seco"
-    },
     {
       "h": "17h",
       "e": "seco"
@@ -64,6 +36,34 @@
     {
       "h": "21h",
       "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,7 +71,7 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
+    "nome": "Volta (17h–19h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
@@ -80,7 +80,7 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do leste, a uns 23 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": null,
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 250000Z 33002KT CAVOK 25/17 Q1019",
+  "metar": "METAR SBBR 250700Z 00000KT CAVOK 20/17 Q1017",
   "alertas": [],
   "alertas_avisados": [
     "seed",
