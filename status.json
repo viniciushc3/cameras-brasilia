@@ -1,38 +1,22 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-25T20:00:00Z",
-  "temp": 32,
-  "vis_m": 9999,
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-26T00:00:00Z",
+  "temp": 27,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "120",
-    "kmh": 15,
+    "dir": "VRB",
+    "kmh": 4,
     "rajada_kmh": null,
-    "de": "sudeste",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
     {
       "h": "10h",
       "e": "seco"
@@ -64,6 +48,22 @@
     {
       "h": "17h",
       "e": "seco"
+    },
+    {
+      "h": "18h",
+      "e": "seco"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,14 +71,14 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
+    "nome": "Ida amanhã (06h–08h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "seco",
-    "texto": "Sem chuva no radar ao longo do trajeto.",
+    "estado": "perto",
+    "texto": "Chuva a cerca de 11 km do trajeto.",
     "trechos": [],
     "tendencia": null,
     "chega_min": null,
@@ -90,8 +90,8 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 252000Z 12008KT 9999 SCT040 FEW045TCU 32/12 Q1015",
-  "alertas": null,
+  "metar": "METAR SBBR 260000Z VRB02KT CAVOK 27/15 Q1017",
+  "alertas": [],
   "alertas_avisados": [
     "seed",
     "56636",
