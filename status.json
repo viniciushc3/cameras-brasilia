@@ -1,58 +1,22 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 2 horas. Pista deve estar seca.",
-  "secagem": "rápida",
-  "atualizado": "2026-12-28T16:00:00Z",
-  "temp": 31,
-  "vis_m": 9999,
+  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
+  "secagem": "lenta",
+  "atualizado": "2026-12-29T01:00:00Z",
+  "temp": 26,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "340",
-    "kmh": 11,
+    "dir": "200",
+    "kmh": 6,
     "rajada_kmh": null,
-    "de": "norte",
+    "de": "sul",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "02h",
-      "e": "seco"
-    },
-    {
-      "h": "03h",
-      "e": "seco"
-    },
-    {
-      "h": "04h",
-      "e": "seco"
-    },
-    {
-      "h": "05h",
-      "e": "seco"
-    },
-    {
-      "h": "06h",
-      "e": "seco"
-    },
-    {
-      "h": "07h",
-      "e": "seco"
-    },
-    {
-      "h": "08h",
-      "e": "seco"
-    },
-    {
-      "h": "09h",
-      "e": "seco"
-    },
-    {
-      "h": "10h",
-      "e": "seco"
-    },
     {
       "h": "11h",
       "e": "seco"
@@ -64,6 +28,42 @@
     {
       "h": "13h",
       "e": "seco"
+    },
+    {
+      "h": "14h",
+      "e": "seco"
+    },
+    {
+      "h": "15h",
+      "e": "perto"
+    },
+    {
+      "h": "16h",
+      "e": "perto"
+    },
+    {
+      "h": "17h",
+      "e": "seco"
+    },
+    {
+      "h": "18h",
+      "e": "seco"
+    },
+    {
+      "h": "19h",
+      "e": "seco"
+    },
+    {
+      "h": "20h",
+      "e": "seco"
+    },
+    {
+      "h": "21h",
+      "e": "seco"
+    },
+    {
+      "h": "22h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,7 +71,7 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Volta (17h–19h30)",
+    "nome": "Ida amanhã (06h–08h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
@@ -80,7 +80,7 @@
     "estado": "seco",
     "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
-    "tendencia": "Chuva vindo do nordeste, a uns 22 km/h; não deve passar pelo trajeto na próxima hora e meia.",
+    "tendencia": null,
     "chega_min": null,
     "chega_trecho": null,
     "sai_min": null
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 281600Z 34006KT 9999 BKN030 FEW040TCU 31/18 Q1020",
+  "metar": "METAR SBBR 290100Z 20003KT CAVOK 26/16 Q1019",
   "alertas": [],
   "alertas_avisados": [
     "56636",
