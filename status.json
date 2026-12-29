@@ -3,48 +3,20 @@
   "titulo": "Sem chuva",
   "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
   "secagem": "lenta",
-  "atualizado": "2026-12-29T01:00:00Z",
-  "temp": 26,
+  "atualizado": "2026-12-29T08:00:00Z",
+  "temp": 19,
   "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "200",
-    "kmh": 6,
+    "dir": "310",
+    "kmh": 7,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "noroeste",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "11h",
-      "e": "seco"
-    },
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "perto"
-    },
-    {
-      "h": "16h",
-      "e": "perto"
-    },
-    {
-      "h": "17h",
-      "e": "seco"
-    },
     {
       "h": "18h",
       "e": "seco"
@@ -64,16 +36,44 @@
     {
       "h": "22h",
       "e": "seco"
+    },
+    {
+      "h": "23h",
+      "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
     }
   ],
   "previsao": {
-    "texto": "Sem chuva prevista nas próximas 12 horas.",
-    "chuva": false
+    "texto": "Trovoada possível entre 15h e 19h (chance de 30%).",
+    "chuva": true
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
-    "texto": "Sem chuva prevista.",
-    "chuva": false
+    "nome": "Volta (17h–19h30)",
+    "texto": "Trovoada possível entre 17h e 19h (chance de 30%). Leve a capa de chuva.",
+    "chuva": true
   },
   "dados_atrasados": false,
   "rota": {
@@ -90,7 +90,7 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 290100Z 20003KT CAVOK 26/16 Q1019",
+  "metar": "METAR SBBR 290800Z 31004KT CAVOK 19/17 Q1018",
   "alertas": [],
   "alertas_avisados": [
     "56636",
