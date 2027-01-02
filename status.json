@@ -1,54 +1,22 @@
 {
   "estado": "seco",
   "titulo": "Sem chuva",
-  "detalhe": "Nenhuma chuva nas últimas 5 horas. Pista deve estar seca.",
-  "secagem": "lenta",
-  "atualizado": "2027-01-02T02:00:00Z",
-  "temp": 25,
-  "vis_m": 9999,
+  "detalhe": "Nenhuma chuva nas últimas 3 horas. Pista deve estar seca.",
+  "secagem": "normal",
+  "atualizado": "2027-01-02T10:00:00Z",
+  "temp": 22,
+  "vis_m": 10000,
   "vis_txt": "10 km ou mais",
   "vis_alerta": false,
   "vento": {
-    "dir": "200",
-    "kmh": 6,
+    "dir": "VRB",
+    "kmh": 2,
     "rajada_kmh": null,
-    "de": "sul",
+    "de": "variável",
     "alerta": false
   },
   "fenomeno": null,
   "linha": [
-    {
-      "h": "12h",
-      "e": "seco"
-    },
-    {
-      "h": "13h",
-      "e": "seco"
-    },
-    {
-      "h": "14h",
-      "e": "seco"
-    },
-    {
-      "h": "15h",
-      "e": "seco"
-    },
-    {
-      "h": "16h",
-      "e": "seco"
-    },
-    {
-      "h": "17h",
-      "e": "seco"
-    },
-    {
-      "h": "18h",
-      "e": "seco"
-    },
-    {
-      "h": "19h",
-      "e": "seco"
-    },
     {
       "h": "20h",
       "e": "seco"
@@ -64,6 +32,38 @@
     {
       "h": "23h",
       "e": "seco"
+    },
+    {
+      "h": "00h",
+      "e": "seco"
+    },
+    {
+      "h": "01h",
+      "e": "seco"
+    },
+    {
+      "h": "02h",
+      "e": "seco"
+    },
+    {
+      "h": "03h",
+      "e": "seco"
+    },
+    {
+      "h": "04h",
+      "e": "seco"
+    },
+    {
+      "h": "05h",
+      "e": "seco"
+    },
+    {
+      "h": "06h",
+      "e": "seco"
+    },
+    {
+      "h": "07h",
+      "e": "seco"
     }
   ],
   "previsao": {
@@ -71,14 +71,14 @@
     "chuva": false
   },
   "janela": {
-    "nome": "Ida amanhã (06h–08h30)",
+    "nome": "Volta (17h–19h30)",
     "texto": "Sem chuva prevista.",
     "chuva": false
   },
   "dados_atrasados": false,
   "rota": {
-    "estado": "perto",
-    "texto": "Chuva a cerca de 8 km do trajeto.",
+    "estado": "seco",
+    "texto": "Sem chuva no radar ao longo do trajeto.",
     "trechos": [],
     "tendencia": null,
     "chega_min": null,
@@ -90,10 +90,19 @@
     "titulo": "Pode sair",
     "texto": "Sem chuva no trajeto agora."
   },
-  "metar": "METAR SBBR 020200Z 20003KT 9999 FEW040 SCT090 25/16 Q1019",
-  "alertas": [],
+  "metar": "METAR SBBR 021000Z VRB01KT CAVOK 22/14 Q1020",
+  "alertas": [
+    {
+      "id": "56954",
+      "evento": "Tempestade",
+      "grau": "Perigo Potencial",
+      "ini": "2027-01-03T00:00:00-03:00",
+      "fim": "2027-01-03T23:59:00-03:00",
+      "quando": "03/01 00h a 23h59",
+      "descricao": "Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos."
+    }
+  ],
   "alertas_avisados": [
-    "56636",
     "56670",
     "56688",
     "56687",
@@ -132,7 +141,8 @@
     "56791",
     "56792",
     "56864",
-    "56877"
+    "56877",
+    "56954"
   ],
   "resumos": {
     "tarde": "2026-12-25"
